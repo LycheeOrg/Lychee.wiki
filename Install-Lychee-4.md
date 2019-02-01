@@ -20,7 +20,7 @@ Alternatively, set ownership to your web user with
 ```
 chown -R www-data:www-data storage/* app/* public/uploads
 ```
-### 4. Set up the `.env` file
+#### 4. Set up the `.env` file
 ```
 cp .env.example .env
 ```
