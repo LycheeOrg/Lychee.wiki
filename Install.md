@@ -51,15 +51,53 @@ This will created the appropriate database for **Lychee 4** and migrate your dat
 ```
 php artisan key:generate
 ```
-#### 7. Access your website
+
+#### 7. Edit nginx config (_only on nginx server_)
+
+If you are running this project on nginx, make sure to add these rules to your vhosts nginx config inside the server section (see [#52](https://github.com/LycheeOrg/Lychee-Laravel/issues/52)):
+
+``````
+# serve static files directly
+location ~* \.(jpg|jpeg|gif|css|png|js|ico|html)$ {
+  access_log off;
+  expires max;
+  log_not_found off;
+}
+
+# removes trailing slashes (prevents SEO duplicate content issues)
+if (!-d $request_filename)
+{
+  rewrite ^/(.+)/$ /$1 permanent;
+}
+
+# enforce NO www
+if ($host ~* ^www\.(.*))
+{
+  set $host_without_www $1;
+  rewrite ^/(.*)$ $scheme://$host_without_www/$1 permanent;
+}
+
+# unless the request is for a valid file (image, js, css, etc.), send to bootstrap
+if (!-e $request_filename)
+{
+  rewrite ^/(.*)$ /index.php?/$1 last;
+  break;
+}
+
+location / {
+  try_files $uri $uri/ /index.php?$query_string;
+}
+``````
+
+#### 8. Access your website
 When you load your site, you should be greeted with a screen to set the admin login and password.
 
-#### 8. Remove debug mode
+#### 9. Remove debug mode
 Once you are set running, go back to `.env` and change
 ```
 APP_DEBUG=true
 ```
-to 
+to
 ```
 APP_DEBUG=false
 ```
