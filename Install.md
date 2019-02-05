@@ -1,18 +1,27 @@
-Installing **Lychee 4** is simple to do. Follow the steps below to create your site (or migrate from an existing **Lychee 3** installation).
+Installing **Lychee 4** is simple to do. Follow the steps below to create your site or migrate from an existing **Lychee 3** installation.
 
-#### 1. Clone the site to your server:
-```
-git clone --recurse-submodules https://www.github.com/LycheeOrg/Lychee-Laravel
-```
-or download the release zipfile from the Releases page.
+### 0. Install dependencies
+Lychee requires:
+* A web server (Apache, nginx, etc)
+* A MySQL or MariaDB database
+* PHP 7.1 or later with the following extensions: `session`, `exif`, `mbstring`, `gd`, `mysqli`, `json`, `zip`, and optionally, `imagick`. `composer` is also used to handle less common dependencies, like `php-ffmpeg` below.
+* ffmpeg and php-ffmpeg to generate video thumbnails
 
-#### 2. Go into the Lychee directory and run install the dependencies:
+On Debian (Buster or later) the PHP packages required are `libapache2-mod-php` or `php-fpm` depending on your webserver and `php-mbstring php-gd php-mysql php-json php-zip php-imagick  php-xml composer`.
+
+### 1. Clone the site to your server:
+```
+git clone --recurse-submodules https://www.github.com/LycheeOrg/Lychee-Laravel /var/www/Lychee
+```
+or download the release zipfile from the [Releases](https://github.com/LycheeOrg/Lychee-Laravel/releases) page.
+
+### 2. Go into the Lychee directory and run install the dependencies:
 ```
 cd Lychee-Laravel
 composer install --no-dev
 ```
 
-#### 3. Set storage permissions for uploads
+### 3. Set storage permissions for uploads
 ```
 sudo chmod -R 775 storage/* app/* public/uploads
 ```
@@ -20,7 +29,7 @@ Alternatively, set ownership to your web user with
 ```
 sudo chown -R www-data:www-data storage/* app/* public/uploads
 ```
-#### 4. Set up the `.env` file
+### 4. Set up the `.env` file
 ```
 cp .env.example .env
 ```
@@ -40,7 +49,7 @@ DB_OLD_LYCHEE_PREFIX=
 ```
 If you are migrating from **Lychee 3** and used prefix in your tables, set `DB_OLD_LYCHEE_PREFIX` to that prefix.
 
-#### 5. Migrate the database
+### 5. Migrate the database
 ```
 php artisan migrate
 ```
@@ -52,7 +61,27 @@ This will created the appropriate database for **Lychee 4** and migrate your dat
 php artisan key:generate
 ```
 
-#### 7. Edit nginx config (_only on nginx server_)
+### 7. Configure your webserver
+
+#### 7.1 HTTPS
+
+HTTPS is strongly recommended for any public-facing installation. It is possible to obtain a free certificate from services such as [LetsEncrypt](https://letsencrypt.org/).
+
+If you choose not to use HTTPS, you may need to disable or review the `Content-Security-Policy` header in Lychee's .htaccess file.
+
+#### 7.2 PHP
+To use Lychee without restrictions, we recommend to increase the values of the following properties in `php.ini`. If you are processing large photos or videos, you may need to increase them further.
+
+```
+max_execution_time = 200
+post_max_size = 100M
+upload_max_filesize = 20M
+memory_limit = 256M
+```
+
+You might also take a look at the [FAQ](https://github.com/LycheeOrg/Lychee/wiki/FAQ#i-cant-upload-photos).
+
+#### 7.3 Edit nginx config (_only on nginx server_)
 
 If you are running this project on nginx, make sure to add these rules to your vhosts nginx config inside the server section (see [#52](https://github.com/LycheeOrg/Lychee-Laravel/issues/52)):
 
@@ -89,10 +118,10 @@ location / {
 }
 ``````
 
-#### 8. Access your website
+### 8. Access your website
 When you load your site, you should be greeted with a screen to set the admin login and password.
 
-#### 9. Remove debug mode
+### 9. Remove debug mode
 Once you are set running, go back to `.env` and change
 ```
 APP_DEBUG=true
