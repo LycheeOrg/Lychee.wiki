@@ -41,6 +41,7 @@ Clone the repo
 cd /var/www/html
 git clone --recurse-submodules https://github.com/LycheeOrg/Lychee-Laravel.git
 ```
+or download the release zipfile from the [Releases](https://github.com/LycheeOrg/Lychee-Laravel/releases) page.
 
 Set things up:
 ```sh
