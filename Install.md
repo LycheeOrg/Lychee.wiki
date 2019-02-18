@@ -5,7 +5,7 @@ Installing **Lychee 4** is simple to do. Follow the steps below to create your s
 ### 0. Install dependencies
 Lychee requires:
 * A web server (Apache, nginx, etc)
-* A MySQL or MariaDB database
+* A MySQL or MariaDB database (with a database and user already set up)
 * PHP 7.1 or later with the following extensions: `session`, `exif`, `mbstring`, `gd`, `mysqli`, `json`, `xml`, `zip`, `pdo` and optionally, `imagick`. `composer` is also used to handle less common dependencies, like `php-ffmpeg` below.
 * ffmpeg and php-ffmpeg to generate video thumbnails
 
