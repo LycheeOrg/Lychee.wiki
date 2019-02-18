@@ -6,7 +6,7 @@ Installing **Lychee 4** is simple to do. Follow the steps below to create your s
 Lychee requires:
 * A web server (Apache, nginx, etc)
 * A MySQL or MariaDB database
-* PHP 7.1 or later with the following extensions: `session`, `exif`, `mbstring`, `gd`, `mysqli`, `json`, `xml`, `zip`, and optionally, `imagick`. `composer` is also used to handle less common dependencies, like `php-ffmpeg` below.
+* PHP 7.1 or later with the following extensions: `session`, `exif`, `mbstring`, `gd`, `mysqli`, `json`, `xml`, `zip`, `pdo` and optionally, `imagick`. `composer` is also used to handle less common dependencies, like `php-ffmpeg` below.
 * ffmpeg and php-ffmpeg to generate video thumbnails
 
 On Debian (Buster or later) the PHP packages required are `libapache2-mod-php` or `php-fpm` depending on your webserver and `php-mbstring php-gd php-mysql php-json php-xml php-zip php-imagick composer`.
