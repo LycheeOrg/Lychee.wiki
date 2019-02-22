@@ -1,5 +1,6 @@
 This will summarize the steps to install **Lychee-v4** from a blank Debian installation.
 
+Laravel requires 64bit OS and PHP. If you're using a Raspberry Pi, you will need to find a 64bit OS for the ARM processor.
 
 ## 1. Base dependencies:
 
