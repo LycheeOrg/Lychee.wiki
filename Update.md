@@ -1,6 +1,6 @@
 ### Update requirements
 
-- Your system must comply with the latest [system requirements](Installation) of Lychee-Laravel.
+- Your system must comply with the latest [system requirements](Install) of Lychee-Laravel.
 - Ensure that you are using the version 4 of Lychee. Updates from older version of Lychee are more complex.
 
 ### Update with `git`
