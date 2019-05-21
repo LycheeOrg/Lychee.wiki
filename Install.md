@@ -83,7 +83,15 @@ memory_limit = 256M
 
 You might also take a look at the [FAQ](https://github.com/LycheeOrg/Lychee/wiki/FAQ#i-cant-upload-photos).
 
-#### 7.3 Edit nginx config (_only on nginx server_)
+#### 7.3 Hosting on cPanel
+
+If you're on shared hosting with cPanel, you may run into problems with the wrong PHP version being used. Each hosting provider is different, so the steps below may vary.
+
+If you're running PHP < 7.2, log into your cPanel and look for the **Software** section. Look for **MultiPHP Manager**. This is a utility that allows you to specify which PHP version to run for the domain or specific subdomains. 
+
+Set the PHP version to 7.2 for your Lychee install.
+
+#### 7.4 Edit nginx config (_only on nginx server_)
 
 If you are running this project on nginx, make sure to add these rules to your vhosts nginx config inside the server section (see [#52](https://github.com/LycheeOrg/Lychee-Laravel/issues/52)):
 
