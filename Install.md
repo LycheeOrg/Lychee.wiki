@@ -85,11 +85,13 @@ You might also take a look at the [FAQ](https://github.com/LycheeOrg/Lychee/wiki
 
 #### 7.3 Hosting on cPanel
 
-If you're on shared hosting with cPanel, you may run into problems with the wrong PHP version being used. Each hosting provider is different, so the steps below may vary.
+If you're on shared hosting with cPanel, you may run into problems with the wrong PHP version being used which will cause the Composer dependencies to fail. Each hosting provider is different, so the steps below may vary.
 
 If you're running PHP < 7.2, log into your cPanel and look for the **Software** section. Look for **MultiPHP Manager**. This is a utility that allows you to specify which PHP version to run for the domain or specific subdomains. 
 
 Set the PHP version to 7.2 for your Lychee install.
+
+Try running `composer install --no-dev` again. If you still see an error, you can add the `--ignore-platform-reqs` flag to force the install.
 
 #### 7.4 Edit nginx config (_only on nginx server_)
 
