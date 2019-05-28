@@ -16,3 +16,6 @@ Before submitting a PR, we highly encourage you to do:
 This will ensure that the code is consistent with our style.
 
 In order to make this less constraining, you can copy the `pre-commit` file in the root into the `.git/hooks` folder. This will execute the fixer to keep the consistency.
+
+Our current configuration can be found [here](https://github.com/LycheeOrg/Lychee-Laravel/blob/master/.php_cs).
+For details about the options you can have a look at the [php-cs-fixer-configurator](https://mlocati.github.io/php-cs-fixer-configurator)
