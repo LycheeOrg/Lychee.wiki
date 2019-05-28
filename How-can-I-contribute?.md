@@ -20,7 +20,7 @@ Before making the pull request. Please run `./vendor/bin/phpunit` and make sure 
 
 ## III. Pull Request
 
-> what is the codding style here? :confused: 
+> what is the coding style here? :confused: 
 
 Please have a look at this [page][3]. 
 
