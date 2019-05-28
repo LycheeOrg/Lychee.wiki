@@ -11,7 +11,7 @@ Our coding style is defined by the `.php-ps` file, it is mostly the Symfony styl
 
 Before submitting a PR, we highly encourage you to do:
 ```
-vendor/bin/php-cs-fixer fix --config=.php_cs
+./vendor/bin/php-cs-fixer fix --config=.php_cs
 ```
 This will ensure that the code is consistent with our style.
 
