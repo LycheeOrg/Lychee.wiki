@@ -30,7 +30,7 @@ Create the database and users:
 ```sql
 create database lychee;
 CREATE USER lychee@localhost IDENTIFIED BY 'password';
-GRANT ALL ON *.* TO lychee@localhost WITH GRANT OPTION;
+GRANT ALL ON lychee.* TO lychee@localhost WITH GRANT OPTION;
 FLUSH PRIVILEGES;
 exit;
 ```
