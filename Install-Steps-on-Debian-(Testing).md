@@ -5,18 +5,18 @@ Laravel requires 64bit OS and PHP. If you're using a Raspberry Pi, you will need
 ## 1. Base dependencies:
 
 ```sh
-apt update
-apt install libapache2-mod-php7.3
-apt install git
-apt install php7.3-mysql
-apt install php7.3-imagick
-apt install php7.3-mbstring
-apt install php7.3-json
-apt install php7.3-gd
-apt install php7.3-xml
-apt install php7.3-zip
-apt install mariadb-server
-apt install composer
+sudo apt update
+sudo apt install libapache2-mod-php7.3
+sudo apt install git
+sudo apt install php7.3-mysql
+sudo apt install php7.3-imagick
+sudo apt install php7.3-mbstring
+sudo apt install php7.3-json
+sudo apt install php7.3-gd
+sudo apt install php7.3-xml
+sudo apt install php7.3-zip
+sudo apt install mariadb-server
+sudo apt install composer
 ```
 
 ## 2. Create the database and user.
