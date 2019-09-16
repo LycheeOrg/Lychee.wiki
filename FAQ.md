@@ -64,14 +64,8 @@ To backup your Lychee installation you need to do the following steps:
 
 1. Create a copy of the whole Lychee folder
 2. Run the following MySQL Queries:  
-```sql
-CREATE TABLE lychee_albums_backup LIKE lychee_albums;
-INSERT INTO lychee_albums_backup SELECT * FROM lychee_albums;
-CREATE TABLE lychee_photos_backup LIKE lychee_photos;
-INSERT INTO lychee_photos_backup SELECT * FROM lychee_photos;
-CREATE TABLE lychee_settings_backup LIKE lychee_settings;
-INSERT INTO lychee_settings_backup SELECT * FROM lychee_settings;
-```
+**TODO**
+
 
 #### How can I move my installation?
 
@@ -98,19 +92,14 @@ upload_max_filesize = 20M
 ```
 
 #### Why don't my videos have thumbnails?
-You will need ffmpeg installed on your server, and to have installed php-ffmpeg using composer as detailed in the [Installation Guide](https://github.com/LycheeOrg/Lychee/wiki/Installation).
+You will need ffmpeg installed on your server, and to have installed php-ffmpeg using composer as detailed in the [Installation Guide](https://github.com/LycheeOrg/Lychee-laravel/wiki/Installation).
 
-If you are still having problems, check your Lychee log. If you are still getting a `Could not create thumbnail for video because FFMPEG is not available.` error, you may need to specify the location of your ffmpeg and ffprobe binaries. In `php/Modules/Photo.php` replace
+If you are still having problems, check your Lychee log. If you are still getting a `Could not create thumbnail for video because FFMPEG is not available.` error, you may need to specify the location of your ffmpeg and ffprobe binaries. In https://github.com/LycheeOrg/Lychee-Laravel/blob/master/app/ModelFunctions/PhotoFunctions.php#L94 replace
 ```
-$ffprobe = FFMpeg\FFProbe::create();
 $ffmpeg = FFMpeg\FFMpeg::create();
 ```
 with
 ```
-$ffprobe = FFMpeg\FFProbe::create(array(
-        'ffmpeg.binaries'  => '/usr/bin/ffmpeg',
-        'ffprobe.binaries' => '/usr/bin/ffprobe',
-));
 $ffmpeg = FFMpeg\FFMpeg::create(array(
         'ffmpeg.binaries'  => '/usr/bin/ffmpeg',
         'ffprobe.binaries' => '/usr/bin/ffprobe',
@@ -120,34 +109,35 @@ using your correct binary locations. If unsure, you can try running `which ffmpe
 
 
 #### Is it possible to create multiple users?
-[No, not yet.](https://github.com/electerious/Lychee/issues/132) and [here](https://github.com/LycheeOrg/Lychee/issues/30)
+
+Yes. Just go in the `users` menu.
 
 #### Does Lychee use ImageMagick?
 Yes. Lychee uses ImageMagick when available.
 
-#### Blank screen when viewing a photo using iOS
-There's a problem with images compressed by ImageOptim. [Read more.](https://github.com/electerious/Lychee/issues/175#issuecomment-47403992)
-
 #### How to change the title of the site?
 
-* In `index.html`, [change the text inside the `<title>` tag around line 6](https://github.com/LycheeOrg/Lychee/blob/master/index.html#L6) from `Lychee` to your desired site title.
-* This may prevent you from doing a `git pull` if there are any upstream changes to `index.html`
+**TODO**
 
 #### How to reset username and password?
-Simply delete the whole `lychee_settings` table from the database. Lychee will regenerate it and ask you to enter a new username and password.
+
+**TODO**
 
 #### How to hide smart albums?
 
-In [index.html](https://github.com/LycheeOrg/Lychee/blob/master/index.html#L20) add the following lines:
+**TODO**
 
-```html
-<style>
-[data-id="0"] { display:none; }
-[data-id="s"] { display:none; }
-[data-id="f"] { display:none; }
-[data-id="r"] { display:none; }
- </style>
- ```
+> In [index.html](https://github.com/LycheeOrg/Lychee/blob/master/index.html#L20) add the following lines:
+> 
+> ```html
+> <style>
+> [data-id="0"] { display:none; }
+> [data-id="s"] { display:none; }
+> [data-id="f"] { display:none; }
+> [data-id="r"] { display:none; }
+>  </style>
+>  ```
+
 #### How to disable the 'zoom' animation while browsing pictures?
 
 Add the following custom CSS to your `user.css` or via the settings menu:
@@ -157,23 +147,6 @@ Add the following custom CSS to your `user.css` or via the settings menu:
   animation-name: none !important;
   animation-duration: 0 !important;
 }
-```
-
-#### Lychee-front is not found
-
-* You may see this or a similar message in the Diagnostics logs:
-```
-/var/www/Lychee/Lychee-front/package.json not found. Please do: git submodule init ; git submodule update
-```
-
-* You can attempt to do the suggested commands, but if they should fail, you can manually pull-in Lychee-front:
-```
-git clone --recurse-submodules 'https://github.com/LycheeOrg/Lychee-front.git' '/var/www/Lychee/Lychee-front'
-```
-
-* ...and take note that if you use `git pull` to perform updates on your Lychee folder, you'll have to also do it on the manually pulled-in `Lychee-front` folder:
-```
-git -C '/var/www/Lychee/Lychee-front' pull origin 'master'
 ```
 
 #### Composer can't create a cache directory
@@ -188,4 +161,29 @@ COMPOSER_CACHE_DIR='/dev/null' composer update --working-dir='/var/www/Lychee'
 ```
 
 #### I'm importing a lot of photos using "Import from Server" and Lychee times out before it's done
-Since 3.2.11 there's an advanced setting `php_script_limit`.  If set to `1` it will remove PHP's execution time limit from the "Import from Server" function. This should be used with caution and reset to `0` once your  import is complete.
+
+**TODO**
+
+> Since 3.2.11 there's an advanced setting `php_script_limit`.  If set to `1` it will remove PHP's execution time limit from the "Import from Server" function. This should be used with caution and reset to `0` once your  import is complete.
+
+#### Do we really need writable `app/`?
+
+From [#311](../issues/311)
+
+Short answer: Lychee-Laravel will work without a writable `app/` folder.
+
+However, if you want to be able to update your Lychee installation with a click of a button in the web browser (which is supported with Lychee-Laravel, though it's disabled by default), your whole Lychee installation tree (and not just `app/`) must be http-writable.
+
+As far as I know, the minimum set of directories that need to be http-writable is as follows:
+```
+storage/framework/sessions
+storage/framework/views
+storage/logs
+public/uploads
+public/uploads/small
+public/uploads/big
+public/uploads/thumb
+public/uploads/medium
+public/uploads/import
+public/dist
+```
