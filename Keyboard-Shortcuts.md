@@ -36,6 +36,7 @@ The following keys and shortcuts can be used in Lychee.
 | `d` | Set description |
 | `s` or `f` | Star photo |
 | `i` | Show information |
+| `o` | Rotate between overlay information |
 | `left` | Previous photo |
 | `right` | Next photo |
 | `cmd`+`backspace` | Delete photo |
