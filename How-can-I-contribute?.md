@@ -1,12 +1,18 @@
 Contributing to Lychee is simple and can be done in multiple ways.
 
-## I. Issues
+## I. Discussion
+
+> I have simple questions, I would like to get to know you...
+
+You can join us on Gitter: https://gitter.im/LycheeOrg/Lobby
+
+## II. Issues
 
 > Something does not work, help! :sos: 
 
 If you find a bug, please report it us [here][0].
 
-## II. Localization
+## III. Localization
 
 > I would like to add my language to Lychee.  :world_map: 
 
@@ -18,7 +24,7 @@ Before making the pull request. Please run `./vendor/bin/phpunit` and make sure 
 **NB:** In order to run `./vendor/bin/phpunit` you will need to have installed Lychee in its developement setting, in other words:
 `composer install` instead of `composer install --no-dev`.
 
-## III. Pull Request
+## IV. Pull Request
 
 > what is the coding style here? :confused: 
 
