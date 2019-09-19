@@ -3,27 +3,45 @@
 **This version is still not officially released but you can find a beta release**
 
 - `new` : uses the new Laravel backend
-  > better security for access control & more flexibility
+  > Better security for access control & more flexibility.
 - `new` : broader database support
-  > With Laravel we are now Database agnostic; you can choose between MySQL, SQLite and PostgreSQL
+  > With Laravel we are now Database agnostic; you can choose between MySQL, SQLite and PostgreSQL.
 - `new` : introduce the sub-albums
-  > you can now create albums within albums
+  > You can now create albums within albums.
 - `new` : introduce multi user system (in addition to admin)
   > The admin can arbitrarily change passwords, lock an account (user cannot change his password), give rights to the user to upload pictures and create albums.
 - `new` : sharing between users
-  > users can share albums with each other. *interface still needs improvements*
+  > Users can share albums with each other. *Interface still needs improvements*.
 - `new` : Frame module
-  > by enabling the Frame module in the advanced settings, a user can display his *starred* pictures as a slideshow.
+  > By enabling the Frame module in the advanced settings, a user can display his *starred* pictures as a slideshow.
 - `new` : Landing page module
-  > Allow the user to have a landing page instead of directly arriving at the gallery if enabled.
+  > Allows the user to have a landing page instead of directly arriving at the gallery if enabled.
 - `new` : Image symbolic module
   > To prevent full pictures from being directly available, a module is available to make the image link hard to guess.
 - `new` : use XCRF cookies
   > All requests to the server require an encrypted cookie in order to prevent cross-site request forgeries.
 - `new` : *"one click update"*
-  > Admins can update their installation in one click in the Diagnostic interface if their installation has been done with `git`. 
+  > Admins can update their installation in one click in the Diagnostic interface if their installation has been done with `git`.
+- `new` : Full HiDPI support
+  > Optional HiDPI support for preview images can be enabled in the advanced settings.
+- `new` : Improved sharing and downloading
+  > Sharing and Visibility were split into two menus to make them easier to use; one can now download an image in any of the available sizes; multiple photos or albums can be downloaded in one go.
+- `new` : Improved Smart albums
+  > _Recent_ and _Starred_ can now be enabled in public mode using advanced settings; the age qualifying for _Recent_ can be adjusted.
 - `new` : Continuous Integration and Code Coverage
   > While this is not visible to the users, we now test our builds before placing them in the **master** branch. This increases the stability of our builds. Our test suite currently covers 50% of our code.
+- `new` : Image wraparound configurable
+  > Wraparound from the last to first image when selecting _Next_ in photo view can now be disabled in the advanced settings.
+- `fixes` : Improved _Import from Server_
+  > User can now select whether to delete originals right in the dialog box; status updates are provided throughout the input process; improvements were made to prevent PHP and HTTP timeouts.
+- `fixes` : Improved support for video files
+  > Next/prev buttons no longer cover the video player; extracted preview image now retains the video aspect ratio; basic video metadata is extracted and displayed in the Info sidebar.
+- `fixes` : Multiselect improvements
+  > Shift-click is now supported for selecting ranges; clicking on the background clears selection; Ctrl-click for unselecting has been fixed.
+- `fixes`: Sidebar improvements
+  > The Info sidebar no longer overlaps content; the displayed text can be selected and copied.
+- `fixes`: Simplified password protection of albums
+  > Password-protected albums stay unlocked for the duration of the viewing session.
 
 ---
 
