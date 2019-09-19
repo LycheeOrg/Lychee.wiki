@@ -4,26 +4,26 @@
 
 - `new` : uses the new Laravel backend
   > better security for access control & more flexibility
-- `new` : more database support
-  > With Laravel we are not Database agnostic, you can chose between MySQL, SQLite and PostgreSQL
+- `new` : broader database support
+  > With Laravel we are now Database agnostic; you can choose between MySQL, SQLite and PostgreSQL
 - `new` : introduce the sub-albums
-  > you can now create albums within albums 
-- `new` : introduce multi user system (in addition to admin).  
+  > you can now create albums within albums
+- `new` : introduce multi user system (in addition to admin)
   > The admin can arbitrarily change passwords, lock an account (user cannot change his password), give rights to the user to upload pictures and create albums.
-- `new` : sharing between users.  
-  > users can share albums between each other. *interface still need improvements*
+- `new` : sharing between users
+  > users can share albums with each other. *interface still needs improvements*
 - `new` : Frame module
   > by enabling the Frame module in the advanced settings, a user can display his *starred* pictures as a slideshow.
 - `new` : Landing page module
-  > Allow the user to have a landing page instead of directly arriving on the gallery if enabled.
+  > Allow the user to have a landing page instead of directly arriving at the gallery if enabled.
 - `new` : Image symbolic module
-  > To prevent full pictures to be directly available, a module is available to make the image link hard to guess.
+  > To prevent full pictures from being directly available, a module is available to make the image link hard to guess.
 - `new` : use XCRF cookies
-  > All request to the server requires an encrypted cookie in order to prevent cross-site request forgeries.
+  > All requests to the server require an encrypted cookie in order to prevent cross-site request forgeries.
 - `new` : *"one click update"*
   > Admins can update their installation in one click in the Diagnostic interface if their installation has been done with `git`. 
 - `new` : Continuous Integration and Code Coverage
-  > It is not visible for the user but we are now testing our builds before placing them in the **master** branch. This increases the stability of our builds. Our test suite currently covers 50% of our code.
+  > While this is not visible to the users, we now test our builds before placing them in the **master** branch. This increases the stability of our builds. Our test suite currently covers 50% of our code.
 
 ---
 
