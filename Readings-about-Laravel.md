@@ -1,7 +1,30 @@
+### Brief introduction to Laravel
+
+Laravel is a MVC (Model-View-Controller) framework for PHP. Laravel process is as follows.
+
+1. A Request is made, it goes through the routes.
+2. The route decide which controller is being applied  
+We apply a  middleware if requested (User Access verification mainly).
+3. The controller makes calls to models which is hides the calls to the database through clever queries.
+4. After applying logic, we return a view (template) or a JSON response.
+
+The following figure illustrate the process.
+
+![https://cdn.auth0.com/blog/laravel-auth/mvc-diagram.png](https://cdn.auth0.com/blog/laravel-auth/mvc-diagram.png)
+
+Files of importance are located here:
+
+- Routes: https://github.com/LycheeOrg/Lychee-Laravel/blob/master/routes/web.php
+- Controllers: https://github.com/LycheeOrg/Lychee-Laravel/tree/master/app/Http/Controllers
+- Middlewares: https://github.com/LycheeOrg/Lychee-Laravel/tree/master/app/Http/Middleware
+- Models: https://github.com/LycheeOrg/Lychee-Laravel/tree/master/app
+- Views: https://github.com/LycheeOrg/Lychee-Laravel/tree/master/resources/views
+
 ### Laravel documentations
 
-- https://laravel.com/docs/6.x/
-- https://laravel.com/api/6.x/index.html
+- [Doc](https://laravel.com/docs/6.x/)
+- [API](https://laravel.com/api/6.x/)
+- [Best Practices](https://github.com/alexeymezenin/laravel-best-practices)
 
 ### Dynamic Dependent Injections
 
