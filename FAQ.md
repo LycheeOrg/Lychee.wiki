@@ -1,3 +1,34 @@
+<!--ts-->
+            * [Lychee is not working](#lychee-is-not-working)
+            * [What do I need to run Lychee on my server?](#what-do-i-need-to-run-lychee-on-my-server)
+            * [I can't upload photos](#i-cant-upload-photos)
+            * [upstream sent too big header](#upstream-sent-too-big-header)
+            * [Which browsers are supported?](#which-browsers-are-supported)
+            * [Which file formats are supported?](#which-file-formats-are-supported)
+            * [What is new?](#what-is-new)
+            * [Where can I easily contact the LycheeOrg organization ?](#where-can-i-easily-contact-the-lycheeorg-organization-)
+            * [How can I set thumbnails for my albums?](#how-can-i-set-thumbnails-for-my-albums)
+            * [How can I backup my installation?](#how-can-i-backup-my-installation)
+            * [How can I move my installation?](#how-can-i-move-my-installation)
+            * [Can I use my existing folder-structure?](#can-i-use-my-existing-folder-structure)
+            * [Can I upload videos?](#can-i-upload-videos)
+            * [Why don't my videos have thumbnails?](#why-dont-my-videos-have-thumbnails)
+            * [Is it possible to create multiple users?](#is-it-possible-to-create-multiple-users)
+            * [Does Lychee use ImageMagick?](#does-lychee-use-imagemagick)
+            * [How to change the title of the site?](#how-to-change-the-title-of-the-site)
+            * [How to reset username and password?](#how-to-reset-username-and-password)
+            * [How to hide smart albums?](#how-to-hide-smart-albums)
+            * [How to disable the 'zoom' animation while browsing pictures?](#how-to-disable-the-zoom-animation-while-browsing-pictures)
+            * [Composer can't create a cache directory](#composer-cant-create-a-cache-directory)
+            * [I'm importing a lot of photos using "Import from Server" and Lychee times out before it's done](#im-importing-a-lot-of-photos-using-import-from-server-and-lychee-times-out-before-its-done)
+            * [Do we really need writable app/?](#do-we-really-need-writable-app)
+            * [How is the upload folder protected?](#how-is-the-upload-folder-protected)
+
+<!-- Added by: biv, at: Sat 05 Oct 2019 12:51:05 PM CEST -->
+
+<!--te-->
+
+
 #### Lychee is not working
 If Lychee is not working properly, try to open `https://lychee.example.com/Diagnostics`. This script will display all errors it can find.
 
@@ -35,7 +66,7 @@ memory_limit = 256M
 
 * This error may be seen from your browser's console if you're trying to debug something with Lychee. If using `nginx`, try adding the following to Lychee's config and reload nginx's service:
 ```
-fastcgi_buffers 16 16k; 
+fastcgi_buffers 16 16k;
 fastcgi_buffer_size 32k;
 ```
 
@@ -128,7 +159,7 @@ Yes. Lychee uses ImageMagick when available.
 **TODO**
 
 > In [index.html](https://github.com/LycheeOrg/Lychee/blob/master/index.html#L20) add the following lines:
-> 
+>
 > ```html
 > <style>
 > [data-id="0"] { display:none; }

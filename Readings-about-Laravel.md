@@ -1,3 +1,18 @@
+# Readings about Laravel
+
+<!--ts-->
+   * [Readings about Laravel](#readings-about-laravel)
+         * [Brief introduction to Laravel](#brief-introduction-to-laravel)
+         * [Laravel documentations](#laravel-documentations)
+         * [Dynamic Dependent Injections](#dynamic-dependent-injections)
+         * [Request validation via DDI](#request-validation-via-ddi)
+         * [Artisan Commands](#artisan-commands)
+
+<!-- Added by: biv, at: Sat 05 Oct 2019 12:51:03 PM CEST -->
+
+<!--te-->
+
+
 ### Brief introduction to Laravel
 
 Laravel is a MVC (Model-View-Controller) framework for PHP. Laravel process is as follows.
@@ -42,4 +57,3 @@ https://github.com/LycheeOrg/Lychee-Laravel/tree/master/app/Console/Commands
 
 Also worth reading:  
 https://laravel.com/docs/5.7/artisan#programmatically-executing-commands
-

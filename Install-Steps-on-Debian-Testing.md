@@ -1,5 +1,16 @@
 This will summarize the steps to install **Lychee-v4** from a blank Debian installation.
 
+<!--ts-->
+      * [1. Base dependencies:](#1-base-dependencies)
+      * [2. Create the database and user.](#2-create-the-database-and-user)
+      * [3. Install the files](#3-install-the-files)
+      * [4. Getting Apache to run](#4-getting-apache-to-run)
+      * [5. Enjoy Lychee v4](#5-enjoy-lychee-v4)
+
+<!-- Added by: biv, at: Sat 05 Oct 2019 12:47:20 PM CEST -->
+
+<!--te-->
+
 While Lychee-v4 works on 32bit systems, we do recommend the use of a 64bit OS and PHP.
 
 ## 1. Base dependencies:
@@ -36,7 +47,7 @@ exit;
 ```
 
 ## 3. Install the files
- 
+
 Clone the repo
 ```sh
 cd /var/www/html

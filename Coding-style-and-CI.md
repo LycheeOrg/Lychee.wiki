@@ -1,3 +1,11 @@
+<!--ts-->
+   * [I. CI &amp; Phpunit](#i-ci--phpunit)
+   * [II. Coding style](#ii-coding-style)
+
+<!-- Added by: biv, at: Sat 05 Oct 2019 12:51:02 PM CEST -->
+
+<!--te-->
+
 # I. CI & Phpunit
 
 Travis executes a bunch of tests, you can also test them yourselves:
