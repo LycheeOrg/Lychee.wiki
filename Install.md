@@ -3,20 +3,20 @@ Installing **Lychee 4** is simple to do. Follow the steps below to create your s
 *A quick CLI Copy-Paste guide for Debian is available here: [Install Steps on Debian (Testing)](https://github.com/LycheeOrg/Lychee-Laravel/wiki/Install-Steps-on-Debian-(Testing))*
 
 <!--ts-->
-         * [0. Install dependencies](#0-install-dependencies)
-         * [1. Clone the site to your server:](#1-clone-the-site-to-your-server)
-         * [2. Go into the Lychee directory and run install the dependencies:](#2-go-into-the-lychee-directory-and-run-install-the-dependencies)
-         * [3. Set storage permissions for uploads](#3-set-storage-permissions-for-uploads)
-         * [4. Set up the .env file](#4-set-up-the-env-file)
-         * [5. Migrate the database](#5-migrate-the-database)
-            * [6. Generate an application key](#6-generate-an-application-key)
-         * [7. Configure your webserver](#7-configure-your-webserver)
-            * [7.1 HTTPS](#71-https)
-            * [7.2 PHP](#72-php)
-            * [7.3 Hosting on cPanel](#73-hosting-on-cpanel)
-            * [7.4 Edit nginx config (<em>only on nginx server</em>)](#74-edit-nginx-config-only-on-nginx-server)
-         * [8. Access your website](#8-access-your-website)
-         * [9. Remove debug mode](#9-remove-debug-mode)
+ * [0. Install dependencies](#0-install-dependencies)
+ * [1. Clone the site to your server:](#1-clone-the-site-to-your-server)
+ * [2. Go into the Lychee directory and run install the dependencies:](#2-go-into-the-lychee-directory-and-run-install-the-dependencies)
+ * [3. Set storage permissions for uploads](#3-set-storage-permissions-for-uploads)
+ * [4. Set up the .env file](#4-set-up-the-env-file)
+ * [5. Migrate the database](#5-migrate-the-database)
+    * [6. Generate an application key](#6-generate-an-application-key)
+ * [7. Configure your webserver](#7-configure-your-webserver)
+    * [7.1 HTTPS](#71-https)
+    * [7.2 PHP](#72-php)
+    * [7.3 Hosting on cPanel](#73-hosting-on-cpanel)
+    * [7.4 Edit nginx config (<em>only on nginx server</em>)](#74-edit-nginx-config-only-on-nginx-server)
+ * [8. Access your website](#8-access-your-website)
+ * [9. Remove debug mode](#9-remove-debug-mode)
 
 <!-- Added by: biv, at: Sat 05 Oct 2019 12:51:04 PM CEST -->
 

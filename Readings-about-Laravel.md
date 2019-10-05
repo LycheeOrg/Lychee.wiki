@@ -1,12 +1,12 @@
 # Readings about Laravel
 
 <!--ts-->
-   * [Readings about Laravel](#readings-about-laravel)
-         * [Brief introduction to Laravel](#brief-introduction-to-laravel)
-         * [Laravel documentations](#laravel-documentations)
-         * [Dynamic Dependent Injections](#dynamic-dependent-injections)
-         * [Request validation via DDI](#request-validation-via-ddi)
-         * [Artisan Commands](#artisan-commands)
+* [Readings about Laravel](#readings-about-laravel)
+     * [Brief introduction to Laravel](#brief-introduction-to-laravel)
+     * [Laravel documentations](#laravel-documentations)
+     * [Dynamic Dependent Injections](#dynamic-dependent-injections)
+     * [Request validation via DDI](#request-validation-via-ddi)
+     * [Artisan Commands](#artisan-commands)
 
 <!-- Added by: biv, at: Sat 05 Oct 2019 12:51:03 PM CEST -->
 

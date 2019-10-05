@@ -1,10 +1,10 @@
 Contributing to Lychee is simple and can be done in multiple ways.
 
 <!--ts-->
-      * [I. Discussion](#i-discussion)
-      * [II. Issues](#ii-issues)
-      * [III. Localization](#iii-localization)
-      * [IV. Pull Request](#iv-pull-request)
+* [I. Discussion](#i-discussion)
+* [II. Issues](#ii-issues)
+* [III. Localization](#iii-localization)
+* [IV. Pull Request](#iv-pull-request)
 
 <!-- Added by: biv, at: Sat 05 Oct 2019 12:51:04 PM CEST -->
 
