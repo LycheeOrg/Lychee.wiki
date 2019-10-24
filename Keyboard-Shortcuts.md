@@ -35,14 +35,14 @@ The following keys and shortcuts can be used in Lychee.
 ### Photo
 | Key | Action |
 |:-----------|:------------|
+| `left` | Previous photo |
+| `right` | Next photo |
 | `r` | Set title |
 | `t` | Set tags |
 | `d` | Set description |
 | `s` | Toggle favorite |
 | `i` | Show information |
-| `o` | Cycle between overlay information |
+| `o` | Cycle overlay modes |
 | `f` | Toggle fullscreen |
-| `left` | Previous photo |
-| `right` | Next photo |
 | `cmd`+`backspace` | Delete photo |
 | `ctrl`+`backspace` | Delete photo |
