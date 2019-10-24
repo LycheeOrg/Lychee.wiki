@@ -10,25 +10,25 @@
 </p>
 
 
-#### A great looking and easy-to-use photo-management-system.
+#### A great looking and easy-to-use photo management system.
 
-*Since the 1st of April 2018 this project has moved to it's own Organisation (https://github.com/LycheeOrg) where people are able to submit their fixes to it. We, the Organisation owners, want to thank electerious (Tobias Reich) for the opportunity to make this project live on.*
+*Since the 1st of April 2018 this project has moved to its own Organisation (https://github.com/LycheeOrg) where people are able to contribute new features and fixes. We, the Organisation owners, want to thank electerious (Tobias Reich) for the opportunity to make this project live on.*
 
 ![Lychee](https://camo.githubusercontent.com/b9010f02c634219795950e034f511f4cf4af5c60/68747470733a2f2f732e656c6563746572696f75732e636f6d2f696d616765732f6c79636865652f312e6a706567)
 ![Lychee](https://camo.githubusercontent.com/5484591f0b15b6ba27d4845b292cc5d3a988b3b9/68747470733a2f2f732e656c6563746572696f75732e636f6d2f696d616765732f6c79636865652f322e6a706567)
 
-Lychee is a free photo-management tool, which runs on your server or web-space. Installing is a matter of seconds. Upload, manage and share photos like from a native application. Lychee comes with everything you need and all your photos are stored securely. Read more on our [Website](https://LycheeOrg.github.io).
+Lychee is a free photo management tool, which runs on your server or webspace. Installing is a matter of seconds. Upload, manage and share photos like from a native application. Lychee comes with everything you need and all your photos are stored securely. Read more or see the live demo on our [Website](https://LycheeOrg.github.io/).
 
 ## Installation
 
 
-To run Lychee, everything you need is a web-server with PHP 7.2 or later and a MySQL-Database. Follow the instructions to install Lychee on your server. This version of Lychee is built on the Laravel framework. To install:
+To run Lychee, everything you need is a web-server with PHP 7.2 or later and an SQL database. Follow the instructions to install Lychee on your server. This version of Lychee is built on the Laravel framework. To install:
 
 1. Clone this repo to your server and set the web root to `lychee-laravel/public`
 2. Run `composer install --no-dev` to install dependencies
 3. Copy `.env.example` as `.env` and edit it to match your parameters
 4. Generate your secret key with `php artisan key:generate`
-5. Migrate your database with `php artisan migrate` to create a new database or migrate an existing Lychee installation to the new framework.
+5. Run `php artisan migrate` to create a new database or migrate an existing Lychee installation to the new framework.
 
 See detailed instructions on the [Installation](https://github.com/LycheeOrg/Lychee-Laravel/wiki/Install) wiki page.
 <!--
@@ -42,7 +42,7 @@ Sign in and click the gear in the top left corner to change your settings. If yo
 
 ### Update
 
-Updating is as easy as it should be.  [Update &#187;](https://github.com/LycheeOrg/Lychee/wiki/Update)
+Updating is as easy as it should be.  [Update &#187;](https://github.com/LycheeOrg/Lychee-Laravel/wiki/Update)
 
 ### Build
 
@@ -73,4 +73,4 @@ Various docker builds include :
 -->
 ## Troubleshooting
 
-Take a look at the [WIKI](https://github.com/LycheeOrg/Lychee-Laravel/wiki/) and the old Lychee [FAQ](https://github.com/LycheeOrg/Lychee/wiki/FAQ) if you have problems. Discovered a bug? Please create an issue here on GitHub!
+Take a look at the [Wiki](https://github.com/LycheeOrg/Lychee-Laravel/wiki/) and the old Lychee [FAQ](https://github.com/LycheeOrg/Lychee/wiki/FAQ) if you have problems. Discovered a bug? Please create an issue here on GitHub!
