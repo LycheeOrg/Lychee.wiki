@@ -2,10 +2,9 @@
 
 The following keys and shortcuts can be used in Lychee.
 
-### Everywhere
+### Global
 | Key | Action |
 |:-----------|:------------|
-| `u` | Upload photo |
 | `enter` | Confirm Dialog |
 | `esc` | Close/Back |
 | `cmd`+`up` | Close/Back |
@@ -13,16 +12,21 @@ The following keys and shortcuts can be used in Lychee.
 ### Albums
 | Key | Action |
 |:-----------|:------------|
-| `s` or `f` | Search |
+| `n` | New album |
+| `u` | Upload photo(s) |
+| `s` | Search |
 | `cmd`+`a` | Select all albums |
 | `ctrl`+`a` | Select all albums |
 
 ### Album
 | Key | Action |
 |:-----------|:------------|
+| `n` | New subalbum |
+| `u` | Upload photo(s) |
 | `r` | Set title |
 | `d` | Set description |
 | `i` | Show information |
+| `f` | Toggle fullscreen |
 | `cmd`+`backspace` | Delete album |
 | `ctrl`+`backspace` | Delete album |
 | `cmd`+`a` | Select all photos |
@@ -34,9 +38,10 @@ The following keys and shortcuts can be used in Lychee.
 | `r` | Set title |
 | `t` | Set tags |
 | `d` | Set description |
-| `s` or `f` | Star photo |
+| `s` | Toggle favorite |
 | `i` | Show information |
-| `o` | Rotate between overlay information |
+| `o` | Cycle between overlay information |
+| `f` | Toggle fullscreen |
 | `left` | Previous photo |
 | `right` | Next photo |
 | `cmd`+`backspace` | Delete photo |
