@@ -38,7 +38,7 @@ Sets the license of any _subsequently uploaded/imported_ photos.  [Need help cho
 
 Selects the layout of photos inside the albums. Available options include:
 * _Square thumbnails_: Photos will be laid out in a uniform grid, using a square thumbnail crop from the center of each photo.
-* _With aspect, justified_: Photos will be displayed as thumbnails that inherit the originals' aspect ratio; each row will be scaled up or down to ensure that the photos a justified to both margins.
+* _With aspect, justified_: Photos will be displayed as thumbnails that inherit the originals' aspect ratio; each row will be scaled up or down to ensure that the photos are justified to both margins.
 * _With aspect, unjustified_: Photos will be displayed as thumbnails that inherit the originals' aspect ratio; all photos will have the same height, therefore the rows will not be justified to the right margin.
 
 Note: albums/subalbums are always laid out using the _Square thumbnails_ layout.
