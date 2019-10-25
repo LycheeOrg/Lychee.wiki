@@ -1,9 +1,11 @@
 <!--ts-->
 <!--te-->
 
+_Note: this page is still being worked on_
+
 # Background
 
-Virtually all Lychee settings are stored in the database, alongside the metadata of the images and albums. While all the settings can be changed using the web browser, some of them are featured in an easy-to-use high-level GUI, while others require the use of a more textual, lower-level interface.
+Virtually all Lychee settings are stored in the database, alongside the metadata of the images and albums. While all the settings can be changed using the web browser, some of them are featured in an easy-to-use high-level GUI whereas others require the use of a more textual, lower-level interface.
 
 Settings are accessible to the administrator after logging in by clicking on the cogwheel icon in the top-left corner and selecting _Settings_ from the menu that pops up.
 
@@ -13,19 +15,19 @@ The following settings can be changed via the easy-to-use GUI.
 
 ### Login
 
-The text input fields at the top of the page can be used to change the username and password of the current user.  This setting is available for non-administrator users as well, provided that their account is not restricted.  Current username and password must be provided for verification (with the exception of the administrator, who does not need to provide the username).
+The text input fields at the top of the page can be used to change the username and password of the current user.  These settings are available for non-administrator users as well, provided that their account is not restricted.  Current username and password must be provided for verification (with the exception of the administrator, who does not need to provide the username).
 
 ### Sorting
 
-Changes the order in which albums/subalbums and photos are displayed are displayed.
+Changes the order in which albums/subalbums and photos are displayed.
 
 Albums can be sorted by their _Creation Time_, _Title_, _Description_, _Public_ status, and the earliest and latest _Take Date_ of the photos inside the album.
 
-Photos can be sorted by their _Upload Time_, _Take Date_ (extracted from metadata inside the file such as EXIF), _Title_ (which defaults to the file name), _Description_, _Public_ status, _Star_ (favorite) status, and _Photo Format_.
+Photos can be sorted by their _Upload Time_, _Take Date_ (extracted from the metadata inside the file such as EXIF), _Title_ (which defaults to the file name), _Description_, _Public_ status, _Star_ (favorite) status, and _Photo Format_.
 
 Order can be either _Ascending_ or _Descending_.
 
-Textual fields (_Title_, _Description_) are sorted case-insensitively and using natural ordering, i.e., `9` precedes `10`, etc.
+Textual fields (_Title_, _Description_) are sorted case-insensitively and using natural ordering (`9` precedes `10`, etc.).
 
 ### Dropbox Key
 
@@ -41,12 +43,12 @@ Sets the license of any _subsequently uploaded or imported_ photos.  [Need help 
 
 ### Layout
 
-Selects the layout of photos inside the albums. Available options include:
-* _Square thumbnails_: Photos will be laid out in a uniform grid, using a square thumbnail crop from the center of each photo.
-* _With aspect, justified_: Photos will be displayed as thumbnails that inherit the originals' aspect ratio; each row will be scaled up or down to ensure that the photos are justified to both margins.
-* _With aspect, unjustified_: Photos will be displayed as thumbnails that inherit the originals' aspect ratio; all photos will have the same height, therefore the rows will not be justified to the right margin.
+Selects the layout of the photos inside the albums. Available options include:
+* _Square thumbnails_: The photos will be laid out in a uniform grid, using a square thumbnail crop from the center of each photo.
+* _With aspect, justified_: The photos will be displayed as thumbnails that inherit the originals' aspect ratio; each row will be scaled up or down to ensure that the photos are justified to both margins.
+* _With aspect, unjustified_: The photos will be displayed as thumbnails that inherit the originals' aspect ratio; all photos will have the same height, therefore the rows will not be justified to the right margin.
 
-Note: albums/subalbums are always laid out using the _Square thumbnails_ layout.
+Note: the albums/subalbums are always laid out using the _Square thumbnails_ layout.
 
 ### Public search
 
@@ -54,7 +56,7 @@ Determines whether the search bar is available when nobody is logged in (in the 
 
 ### Overlay
 
-Determines if an overlay with metadata is displayed at the bottom of the screen in the photo view. The following data can be displayed:
+Determines if an overlay with metadata is displayed at the bottom of the screen in the photo view. The overlay can display the following data:
 * _Photo EXIF data_: shutter speed, aperture value, ISO value, focal length, and lens used
 * _Photo description_
 * _Photo date taken_
@@ -69,7 +71,7 @@ Note that enabling the maps adds a viewing-time dependency of your gallery on an
 
 # CSS Personalization
 
-Much of the appearance of Lychee is determined by the CSS.  The bottom of the basic settings screen features a text input field where custom CSS can be entered to tweak the Lychee user interface.  The effective use of this feature requires the knowledge of CSS and the internals of the Lychee front end ([source code](https://github.com/LycheeOrg/Lychee-front)), which go beyond the scope of this document, but check the [FAQ](../FAQ) for some examples.
+Much of the appearance of the Lychee web interface is determined by the CSS.  The bottom of the basic settings screen features a text input field where custom CSS can be entered to tweak the Lychee user interface.  Effective use of this feature requires the knowledge of CSS and the internals of the Lychee front end ([source code](https://github.com/LycheeOrg/Lychee-front)), which go beyond the scope of this document, but check the [FAQ](../FAQ) for some examples.
 
 # Full Settings
 
