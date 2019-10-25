@@ -81,22 +81,110 @@ Clicking _More_ at the bottom of the basic settings screen brings up the full se
 
 Lychee version number. _Do not change it_
 
-### username and password
+#### `username` and `password`
 
-The username and password of the ad
+The administrator's username and password, encoded using `bcrypt`. If you ever forget either of them and can't access your gallery, see [this FAQ](../FAQ#how-to-reset-username-and-password).
+
+#### `check_for_updates`
+
+#### `dropbox_key`
+
+#### `api_key`
+
+#### `allow_online_git_pull` and `force_migration_in_production`
+
+#### `gen_demo_js`
 
 ## Config
 
+#### `site_title`
+
+#### `site_copyright_enable`, `site_copyright_begin`, and `site_copyright_end`
+
+#### `additional_footer_text`
+
+#### `display_social_in_gallery`
+
+#### `public_search`
+
+#### `hide_version_number`
+
+#### `downloadable`
+
+#### `raw_formats`
+
+#### `zip64`
+
+#### `force_32bit_ids`
+
 ## Gallery
+
+#### `sorting_Photos_col`, `sorting_Photos_order`, `sorting_Albums_col`, and `sorting_Albums_order`
+
+#### `lang`
+
+#### `layout`
+
+#### `image_overlay` and `image_overlay_type`
+
+#### `default_license`
+
+#### `full_photo`
+
+#### `photos_wraparound`
 
 ## Image Processing
 
+#### `imagick`
+
+#### `skip_duplicates`
+
+#### `small_max_width` and `small_max_height`
+
+#### `medium_max_width` and `medium_max_height`
+
+#### `compression_quality`
+
+#### `delete_imported`
+
+#### `thumb_2x`, `small_2x`, and `medium_2x`
+
 ## Mod Frame
+
+#### `Mod_Frame`
+
+#### `Mod_Frame_refresh`
 
 ## Mod Map
 
+#### `map_display` and `map_display_public`
+
+#### `map_provider`
+
+#### `map_include_subalbums`
+
 ## Mod Welcome
+
+#### `landing_page_enable`
+
+#### `landing_owner`
+
+#### `landing_title` and `landing_subtitle`
+
+#### `landing_facebook`, `landing_flickr`, `landing_twitter`, `landing_instagram`, and `landing_youtube`
+
+#### `landing_background`
 
 ## Smart Albums
 
+#### `public_recent`
+
+#### `recent_age`
+
+#### `public_starred`
+
 ## Symbolic Link
+
+#### `SL_enable` and `SL_for_admin`
+
+#### `SL_life_time_days`
