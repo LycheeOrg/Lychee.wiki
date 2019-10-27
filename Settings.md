@@ -71,9 +71,9 @@ Note that enabling the maps adds a viewing-time dependency of your gallery on an
 
 # CSS Personalization
 
-Much of the appearance of the Lychee web interface is determined by the CSS.  The bottom of the basic settings screen features a text input field where custom CSS can be entered to tweak the Lychee user interface.  Effective use of this feature requires the knowledge of CSS and the internals of the Lychee front end ([source code](https://github.com/LycheeOrg/Lychee-front)), which go beyond the scope of this document, but check the [FAQ](../FAQ) for some examples.
+Much of the appearance of the Lychee web interface is determined by the CSS.  The bottom of the basic settings screen features a text input field where custom CSS can be entered to tweak the Lychee user interface.  Effective use of this feature requires the knowledge of CSS and the internals of the Lychee front end ([source code](https://github.com/LycheeOrg/Lychee-front)), which go beyond the scope of this document, but check the [FAQ](../FAQ) for a few examples.
 
-Unlike the rest of the config, this value is stored as text in the file `public/dist/user.css` and can be edited there directly.
+Unlike the rest of the config, this field is stored in the text file `public/dist/user.css` and can be modified directly using your favorite editor.
 
 # Full Settings
 
@@ -85,7 +85,7 @@ Clicking _More_ at the bottom of the basic settings screen brings up the full se
 
 (integer; default value: `040000`)
 
-Internal Lychee database version number. _Do not change it_
+Internal Lychee database version number. _Do not change it._
 
 #### `username` and `password`
 
@@ -97,6 +97,10 @@ The administrator's username and password, encoded using `bcrypt`. If you ever f
 
 (boolean; default value: `0`)
 
+If activated, the server will periodically (at most once a day) check with GitHub if a newer release of Lychee is available and if so, it will display information about it in the login dialog and the _About Lychee` dialog.
+
+Note that this functionality is currently not available with Lychee v4.
+
 #### `dropbox_key`
 
 (string; empty by default)
@@ -107,13 +111,19 @@ See [Dropbox Key](#dropbox-key).
 
 (string; empty by default)
 
+Makes it possible to bypass the default Lychee CSRF token validation by providing a valid key in the request header. This is of importance exclusively for developers who want to interact with the Lychee server outside of the Lychee front end.
+
 #### `allow_online_git_pull` and `force_migration_in_production`
 
 (boolean; default values: `1` and `0`, respectively)
 
+FIXME refer to installation or update wiki.
+
 #### `gen_demo_js`
 
 (boolean; default value: `0`)
+
+This feature is of importance for Lychee developers only.  It is used when creating the [live demo](https://lycheeorg.github.io/demo/).
 
 ## Config
 
@@ -121,21 +131,31 @@ See [Dropbox Key](#dropbox-key).
 
 (string; default value: `Lychee v4`)
 
+Sets the site title of the Lychee gallery in the web browser.
+
 #### `site_copyright_enable`
 
 (boolean; default value `1`)
+
+Determines whether to display the copyright message at the bottom of the gallery.  See also [site_copyright_begin](#site_copyright_begin-and-site_copyright_end) and [landing_owner](#landing_owner).
 
 #### `site_copyright_begin` and `site_copyright_end`
 
 (integer; default values `2019`)
 
+Determines the year range in the copyright message at the bottom of the gallery.
+
 #### `additional_footer_text`
 
 (string; empty by default)
 
+Adds an additional paragraph of personal text underneath the copyright message at the bottom of the gallery.
+
 #### `display_social_in_gallery`
 
 (boolean; default value `0`)
+
+Adds icons linking to social sites above the copyright message at the bottom of the gallery. See also [landing_facebook](#landing_facebook-landing_flickr-landing_twitter-landing_instagram-and-landing_youtube).
 
 #### `public_search`
 
@@ -147,25 +167,38 @@ See [Public search](#public-search).
 
 (boolean; default value `0`)
 
+Suppresses the displaying of Lychee version information in the login dialog.
+
 #### `downloadable`
 
 (boolean; default value `0`)
+
+Determines the default of whether public photos are downloadable.  Public albums can override the default via the album visibility dialog, but the setting is binding for photos inside the _Public_ smart album or those made public individually.
 
 #### `raw_formats`
 
 (string; default value `.tex`)
 
+List of filename extensions of raw photos, `|`-separated.
+
 #### `zip64`
 
 (boolean; default value `1`)
+
+Determines whether to use the _Zip64_ archive format when downloading multiple photos at a time.  This is the preferred format as it is not subject to any onerous limits, but some unzip implementations are reported to not support it.  Changing this value to `0` will use a more universally supported format that is, however, limited to a 4GB archive size and 64K archived files total.
 
 #### `force_32bit_ids`
 
 (boolean; default value `0`)
 
+Lychee uses 64-bit IDs for albums and photos when the server is running on a 64-bit platform, which ensures a better uniqueness of these IDs.  It uses shorter, 32-bit IDs when running on a 32-bit platform.  This setting
+forces the use of 32-bit IDs even on 64-bit platforms.  This may be required for proper operation in some strangely configured shared hosting environments but in general, using this setting is not recommended.
+
 #### `update_check_every_days`
 
 (integer; default value `3`)
+
+FIXME refer to installation or update wiki.
 
 ## Gallery
 
