@@ -44,9 +44,9 @@ Sets the license of any _subsequently uploaded or imported_ photos.  [Need help 
 ### Layout
 
 Selects the layout of the photos inside the albums. Available options include:
-* _Square thumbnails_: The photos will be laid out in a uniform grid, using a square thumbnail crop from the center of each photo.
-* _With aspect, justified_: The photos will be displayed as thumbnails that inherit the originals' aspect ratio; each row will be scaled up or down to ensure that the photos are justified to both margins.
-* _With aspect, unjustified_: The photos will be displayed as thumbnails that inherit the originals' aspect ratio; all photos will have the same height, therefore the rows will not be justified to the right margin.
+* _Square thumbnails_: The photos will be displayed as square thumbnails cropped from the center of each original photo, laid out in a uniform grid.
+* _With aspect, justified_: The photos will be displayed as thumbnails that preserve the originals' aspect ratio; each row will be scaled up or down to ensure that the photos are justified to both margins.
+* _With aspect, unjustified_: The photos will be displayed as thumbnails that preserve the originals' aspect ratio; all photos will have a uniform height, therefore the rows will not be justified to the right margin.
 
 Note: the albums/subalbums are always laid out using the _Square thumbnails_ layout.
 
@@ -65,15 +65,15 @@ Note that these settings determine the defaults but the person viewing the galle
 
 ### Maps
 
-Determines the availability of the standalone map view as well as the small map preview in the info sidebar in the photo view.  Maps can be enabled just for the logged-in users or also in the public mode.  The standalone map view can display photos from the current album only or also including its subalbums.
+Determines the availability of the standalone map view as well as the small map preview in the info sidebar in the photo view, used for displaying the location where the photos were taken.  Maps can be enabled just for the logged-in users or also in the public mode.  The standalone map view can display photos from the current album only or also including its subalbums.
 
 Note that enabling the maps adds a viewing-time dependency of your gallery on an external server belonging to the map tile provider and, in the process, leaks coarse location data to that provider. You can choose between several available map tile providers.  All the providers use the OpenStreetMap data [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
 # CSS Personalization
 
-Much of the appearance of the Lychee web interface is determined by the CSS.  The bottom of the basic settings screen features a text input field where custom CSS can be entered to tweak the Lychee user interface.  Effective use of this feature requires the knowledge of CSS and the internals of the Lychee front end ([source code](https://github.com/LycheeOrg/Lychee-front)), which go beyond the scope of this document, but check the [FAQ](../FAQ) for a few examples.
+Much of the appearance of the Lychee web interface is determined by the CSS.  The bottom of the basic settings screen features a text input field where custom CSS can be entered to tweak the Lychee user interface.  Effective use of this feature requires the knowledge of CSS and the internals of the Lychee front end (see the [source code](https://github.com/LycheeOrg/Lychee-front)), which go beyond the scope of this document, but check the [FAQ](../FAQ) for a few examples.
 
-Unlike the rest of the config, this field is stored in the text file `public/dist/user.css` and can be modified directly using your favorite editor.
+Unlike the rest of the config, this field is stored in the text file `public/dist/user.css` and can be modified directly there using your favorite editor.
 
 # Full Settings
 
@@ -97,7 +97,7 @@ The administrator's username and password, encoded using `bcrypt`. If you ever f
 
 (boolean; default value: `0`)
 
-If activated, the server will periodically (at most once a day) check with GitHub if a newer release of Lychee is available and if so, it will display information about it in the login dialog and the _About Lychee` dialog.
+If activated, the server will periodically (at most once a day) check with GitHub if a newer release of Lychee is available and if so, it will display information about it in the login dialog and the _About Lychee_ dialog.
 
 Note that this functionality is currently not available with Lychee v4.
 
@@ -143,7 +143,7 @@ Determines whether to display the copyright message at the bottom of the gallery
 
 (integer; default values `2019`)
 
-Determines the year range in the copyright message at the bottom of the gallery.
+Determine the year range in the copyright message at the bottom of the gallery (see [site_copyright_enable](#site_copyright_enable)).
 
 #### `additional_footer_text`
 
@@ -173,7 +173,9 @@ Suppresses the displaying of Lychee version information in the login dialog.
 
 (boolean; default value `0`)
 
-Determines the default of whether public photos are downloadable.  Public albums can override the default via the album visibility dialog, but the setting is binding for photos inside the _Public_ smart album or those made public individually.
+Determines whether users can download photos that are not owned by them.  Note that this setting is _not_ applicable to the most common case of photos in a public album – in that case, the owner specifies download permissions on a per-album basis via the album visibility dialog while making the album public.  The setting is applicable in the remaining cases though, such as public photos in private albums and private albums shared with individual users.
+
+See also [full_photo](#full_photo).
 
 #### `raw_formats`
 
@@ -185,7 +187,7 @@ List of filename extensions of raw photos, `|`-separated.
 
 (boolean; default value `1`)
 
-Determines whether to use the _Zip64_ archive format when downloading multiple photos at a time.  This is the preferred format as it is not subject to any onerous limits, but some unzip implementations are reported to not support it.  Changing this value to `0` will use a more universally supported format that is, however, limited to a 4GB archive size and 64K archived files total.
+Determines whether to use the _Zip64_ archive format when downloading multiple photos at a time.  This is the preferred format as it is not subject to any restrictive limits, but some unzip implementations are reported to not support it.  Changing this value to `0` will use an older, more universally supported zip format that is, however, limited to a 4GB archive size and 64K archived files total.
 
 #### `force_32bit_ids`
 
@@ -254,9 +256,15 @@ See [License](#license).
 
 (boolean; default value `1`)
 
+Determines whether users can view original (full-size) photos that are not owned by them.  Note that this setting is _not_ applicable to the most common case of photos in a public album – in that case, the owner specifies full-photo permissions on a per-album basis via the album visibility dialog while making the album public.  The setting is applicable in the remaining cases though, such as public photos in private albums and private albums shared with individual users.
+
+See also [downloadable](#downloadable).
+
 #### `photos_wraparound`
 
 (boolean; default value `1`)
+
+Determines whether the next/previous arrows (or left/right swipes) in the photo view wrap from the last photo in the album to the first one and vice versa.
 
 ## Image Processing
 
@@ -264,29 +272,61 @@ See [License](#license).
 
 (boolean; default value `1`)
 
+Determines the use of ImageMagick for image processing during upload/import time, if it is available.  Otherwise, the built-in GD library will be used.
+
+FIXME link to FAQ
+
 #### `skip_duplicates`
 
 (boolean; default value `0`)
+
+Determines whether to skip photos and albums during upload/import time if they already exist in the gallery.  Can be handy with the _Import from Server_ if one wishes to periodically synchronize an external directory with the Lychee gallery, as it will import only the newly added albums and photos then.
 
 #### `small_max_width` and `small_max_height`
 
 (integer; default values `0` and `360`, respectively)
 
+Specify the size limits, in pixels, of the smaller of the aspect-preserving intermediate images generated during the photo upload/import time.  These images are used in the album view for displaying photo thumbnails in the justified and unjustified [layouts](#Layout).
+
+A value of `0` for one of the limits (as is the case with `small_max_width` by default) results in that limit being ignored while the other dimension equals the other limit (e.g., by default, a `6000x4000` original will be scaled down to `540x360`).  Setting _both_ limits to `0` will disable the generation of that intermediate image size.
+
+Note that for a given intermediate image to be generated, the original must be larger than the generated intermediate image would be.  E.g., by default, a `320x240` original will result in no intermediate image.
+
+FIXME link to FAQ
+
 #### `medium_max_width` and `medium_max_height`
 
 (integer; default values `1920` and `1080`, respectively)
+
+Specify the size limits, in pixels, of the larger of the aspect-preserving intermediate images generated during the photo upload/import time.  These images are used in the photo view and can thus be displayed in sizes up to full-screen.
+
+See [small_max_width](#small_max_width-and-small_max_height) for a detailed explanation of how these limits work.  As an example, by default, a `6000x4000` original will be scaled down to `1620x1080`.
+
+FIXME link to FAQ
 
 #### `compression_quality`
 
 (integer in the `0-100` range; default value `90`)
 
+Determines the compression quality of the intermediate images generated in the JPEG format.
+
 #### `delete_imported`
 
 (boolean; default value `0`)
 
+Specifies the default for whether to delete the original files while performing an _Import from Server_ operation.  The initial dialog windows enables the user to override the value set here using a checkbox.
+
 #### `thumb_2x`, `small_2x`, and `medium_2x`
 
 (boolean; default value `1`)
+
+Determine whether to also generate HiDPI variants of each intermediate image type, for use on high-resolution displays. `thumb` refers to the thumbnails used in the square [layout](#Layout), `small` refers to the thumbnails used in the justified and unjustified [layouts](#Layout) (see also [small_max_width](#small_max_width-and-small_max_height)), and `medium` refers to the images used in the photo view (see also [medium_max_width](#medium_max_width-and-medium_max_height)).
+
+For each intermediate image type, the size limits are taken from the corresponding regular (non-HiDPI) variants multiplied by `2`.  E.g., by default, a `6000x4000` original will be scaled down to a `small` image of `540x360` and a `small_2x` image of `1080x720`, as well as a `medium` image of `1620x1080` and a `medium_2x` image of `3240x2160`.
+
+Note that `thumb` images have a fixed size of `200x200` (`400x400` for `thumb_2x`).
+
+FIXME link to FAQ
 
 ## Mod Frame
 
