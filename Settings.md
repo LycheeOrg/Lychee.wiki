@@ -1,8 +1,6 @@
 <!--ts-->
 <!--te-->
 
-_Note: this page is still being worked on_
-
 # Background
 
 Virtually all Lychee settings are stored in the database, alongside the metadata of the images and albums. While all the settings can be changed using the web browser, some of them are featured in an easy-to-use high-level GUI whereas others require the use of a more textual, lower-level interface.
@@ -314,15 +312,15 @@ Determines the compression quality of the intermediate images generated in the J
 
 (boolean; default value `0`)
 
-Specifies the default for whether to delete the original files while performing an _Import from Server_ operation.  The initial dialog windows enables the user to override the value set here using a checkbox.
+Specifies whether to delete the original files during an _Import from Server_ operation.  Note that the initial dialog window has a checkbox that enables the user to override the value set here.
 
 #### `thumb_2x`, `small_2x`, and `medium_2x`
 
 (boolean; default value `1`)
 
-Determine whether to also generate HiDPI variants of each intermediate image type, for use on high-resolution displays. `thumb` refers to the thumbnails used in the square [layout](#Layout), `small` refers to the thumbnails used in the justified and unjustified [layouts](#Layout) (see also [small_max_width](#small_max_width-and-small_max_height)), and `medium` refers to the images used in the photo view (see also [medium_max_width](#medium_max_width-and-medium_max_height)).
+Determine whether to generate HiDPI variants of each intermediate image type (in addition to the regular ones), for use on high-resolution displays. `thumb` refers to the thumbnails used in the square [layout](#Layout), `small` to the thumbnails used in the justified and unjustified [layouts](#Layout) (see also [small_max_width](#small_max_width-and-small_max_height)), and `medium` to the images used in the photo view (see also [medium_max_width](#medium_max_width-and-medium_max_height)).
 
-For each intermediate image type, the size limits are taken from the corresponding regular (non-HiDPI) variants multiplied by `2`.  E.g., by default, a `6000x4000` original will be scaled down to a `small` image of `540x360` and a `small_2x` image of `1080x720`, as well as a `medium` image of `1620x1080` and a `medium_2x` image of `3240x2160`.
+For each intermediate image type, the size limits of the HiDPI variant are taken from the corresponding regular  variant, multiplied by `2`.  E.g., by default, a `6000x4000` original will be scaled down to a `small` image of `540x360` and a `small_2x` image of `1080x720`.
 
 Note that `thumb` images have a fixed size of `200x200` (`400x400` for `thumb_2x`).
 
@@ -334,9 +332,17 @@ FIXME link to FAQ
 
 (boolean; default value `1`)
 
+Enables the picture frame mode.
+
+FIXME link to usage page
+
 #### `Mod_Frame_refresh`
 
 (integer; default value `30`)
+
+Specifies the refresh time in the picture frame mode, in seconds.
+
+FIXME link to usage page
 
 ## Mod Map
 
@@ -364,21 +370,33 @@ See [Maps](#maps).
 
 (boolean; default value `1`)
 
+Enables the landing page.
+
+FIXME link to usage
+
 #### `landing_owner`
 
 (string; default value `John Smith`)
+
+Specifies the name of the owner of the gallery, displayed in the copyright note at the bottom of the screen (see [site_copyright_enable](#site_copyright_enable)).
 
 #### `landing_title` and `landing_subtitle`
 
 (string; default values `John Smith` and `Cats, Dogs & Humans Photography`, respectively)
 
+Specify the title and subtitle displayed on the landing page of the gallery.
+
 #### `landing_facebook`, `landing_flickr`, `landing_twitter`, `landing_instagram`, and `landing_youtube`
 
 (string; default values `https://www.facebook.com/JohnSmith`, `https://www.flickr.com/JohnSmith`, `https://www.twitter.com/JohnSmith`, `https://instagram.com/JohnSmith`, and `https://www.youtube.com/JohnSmith`, respectively)
 
+Specify the URLs to the various social media spaces associated with the gallery.  To disable a particular media icon, set the corresponding setting to an empty string.
+
 #### `landing_background`
 
 (string; default value `dist/cat.jpg`)
+
+Image displayed in the background of the landing page.
 
 ## Smart Albums
 
@@ -386,13 +404,19 @@ See [Maps](#maps).
 
 (boolean; default value `0`)
 
+Determines whether the _Recent_ smart album is displayed in the public mode.
+
 #### `recent_age`
 
 (integer; default value `1`)
 
+Specifies the age of photos to be included in the _Recent_ smart album, in days.
+
 #### `public_starred`
 
 (boolean; default value `0`)
+
+Determines whether the _Starred_ smart album is displayed in the public mode.
 
 ## Symbolic Link
 
@@ -400,6 +424,12 @@ See [Maps](#maps).
 
 (boolean; default values `1`)
 
+Specify whether symbolic linking should be enabled for regular users (including the public mode) and the administrator, respectively.
+
+FIXME link to usage
+
 #### `SL_life_time_days`
 
 (integer; default value `1`)
+
+Specifies the life time of symbolic links, in days.  After that time, the links are removed and new ones are created in their place, as needed.
