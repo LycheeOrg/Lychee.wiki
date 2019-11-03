@@ -32,15 +32,12 @@
 #### Lychee is not working
 If Lychee is not working properly, try to open `https://lychee.example.com/Diagnostics`. This script will display all errors it can find.
 
-If your Lychee installation looks like the image below (credit: [Wh00ps13](https://github.com/Wh00ps13)) check your folder [permissions](https://github.com/LycheeOrg/Lychee/wiki/Installation#4-permissions). If you're not using SSL, check your [.htaccess file](https://github.com/LycheeOrg/Lychee/wiki/Installation#12-https).
-![Symbols](https://user-images.githubusercontent.com/48535573/54320044-f31e6f80-45eb-11e9-8901-136620961931.png)
-
 #### What do I need to run Lychee on my server?
-To run Lychee, everything you need is a web-server with PHP 7.2 or later and a MySQL-Database.
+To run Lychee, everything you need is a web server with PHP 7.2 or later and an SQL database.
 
 Lychee uses a `.htaccess` file to configure the server and allow for some advanced options, like uploading from other sources via the API. If you're running an Apache server, you need to enable `.htaccess` write permissions.
 
-You can configure Apache globally in `/etc/apache2/apache2.conf` or per-directory in `etc/apache2/sites-available/your-website.conf`. Find the `<Directory>` directive and change `AllowOverride None` to `AllowOverride All` and save.
+You can configure Apache globally in `/etc/apache2/apache2.conf` or per-directory in `/etc/apache2/sites-available/your-website.conf` (exact path and file names are distribution-dependent). Find the `<Directory>` directive, change `AllowOverride None` to `AllowOverride All` and save.
 
 ```
 <Directory /var/www/your-site>
@@ -62,55 +59,61 @@ upload_max_size = 100M
 upload_max_filesize = 20M
 memory_limit = 256M
 ```
-#### upstream sent too big header
 
-* This error may be seen from your browser's console if you're trying to debug something with Lychee. If using `nginx`, try adding the following to Lychee's config and reload nginx's service:
+#### What does _Upstream sent too big header_ error message mean?
+This error may be seen from your browser's console if you're trying to debug something with Lychee. If using `nginx`, try adding the following to Lychee's config and reload nginx's service:
 ```
 fastcgi_buffers 16 16k;
 fastcgi_buffer_size 32k;
 ```
 
 #### Which browsers are supported?
+Lychee should work with any modern, standards-compliant web browser (note that having JavaScript enabled is a hard dependency). Lychee does take advantage of several HTML5 features, such as the `<video>` tag, responsive image sizing using `srcset`, or link data prefetching. In particular, Lychee supports the latest versions of Google Chrome, Apple's Safari, Mozilla Firefox, Opera, and Microsoft Internet Explorer.
 
-* Lychee supports the latest versions of Google Chrome, Apple's Safari, Mozilla Firefox, Opera, and Microsoft Internet Explorer.
-* If you experience any issues with Lychee and wish to report it, make sure to specify the browser you're using and the version of it
+If you experience any issues with Lychee and wish to report it, make sure to specify the browser you're using and the version of it.
 
 #### Which file formats are supported?
+Lychee supports major image formats, and since version 3.2.1 some video formats as well. Specifically, `*.jpg`, `*.jpeg`, `*.png`, `*.gif`, `*.ogv`, `*.mp4`, `*.webm`, and `*.mov` are accepted.
 
-* Lychee supports most image formats, and since version 3.2.1 some video formats as well. Specifically, `*.jpg`, `*.jpeg`, `*.png`, `*.gif`, `*.ogv`, `*.mp4`, `*.webm`, and `*.mov` are accepted.
-* If you're uploading video files, make sure to increase your upload limits in `php.ini`.  See the [Basic Requirements](https://github.com/LycheeOrg/Lychee/wiki/Installation) section for more information.
+If you're uploading video files, make sure to increase your upload limits in `php.ini`.  See the [Install](https://github.com/LycheeOrg/Lychee-Laravel/wiki/Install#72-php) section for more information.
 
 #### What is new?
 Take a look at the [Changelog](Changelog) to see what's new.
 
-#### Where can I easily contact the LycheeOrg organization ?
-
+#### How can I easily contact the LycheeOrg organization ?
 There is a gitter associated with the project, feel free to join us there: https://gitter.im/LycheeOrg/Lobby
 
 #### How can I set thumbnails for my albums?
-Thumbnails are chosen automatically by the photos you have starred and in the order you uploaded them. Star a photo inside an album to set it as a thumbnail.
+Thumbnails are selected automatically from the photos inside the album (and any subalbums) based on the photo sorting order specified in the [Settings](Settings#sorting). _Precedence is given to starred photos_. In practical terms, if only one photo inside an album is starred, that photo is guaranteed to be the top thumbnail.
 
-#### How can I backup my installation?
-To backup your Lychee installation you need to do the following steps:
+#### How can I back up my installation?
+To back up your Lychee installation you need to perform the following steps:
 
-1. Create a copy of the whole Lychee folder
-2. Run the following MySQL Queries:  
-**TODO**
-
-
-#### How can I move my installation?
-
-To move your Lychee installation, you need to do the following steps.
-
-1. Copy `/var/www/html/Lychee` into new host
-2. Dump MySQL Lychee database into a file:
+1. Create a copy of at least the following parts of the Lychee directory tree (e.g., `/var/www/html/Lychee`):
 ```
-mysqldump -u user -p Lychee > lychee_backup.sql
+.env
+public/dist/user.css
+public/uploads/
 ```
-Replace `user` by your database username.
-3. Restore the database on the new host:
+2. Dump the Lychee database to a file. E.g., if you are using MySQL, run:
 ```
-mysql -u user -p Lychee < lychee_backup.sql
+mysqldump -u user -p password --databases lychee_database > lychee_backup.sql
+```
+Replace `user`, `password`, and `lychee_database` by the values of `DB_USERNAME`, `DB_PASSWORD`, and `DB_DATABASE` from the `.env` file in the Lychee folder.
+
+#### How can I migrate my installation to a new host?
+
+To move your Lychee installation, you need to perform the following steps:
+
+1. Copy the whole Lychee folder (e.g., `/var/www/html/Lychee`) to the new host.
+2. Dump the Lychee database to a file. E.g., if you are using MySQL, run:
+```
+mysqldump -u user -p password --databases lychee_database > lychee_backup.sql
+```
+Replace `user`, `password`, and `lychee_database` by the values of `DB_USERNAME`, `DB_PASSWORD`, and `DB_DATABASE` from the `.env` file in the Lychee folder.
+3. Restore the database on the new host, e.g., for MySQL:
+```
+mysql -u user -p password < lychee_backup.sql
 ```
 
 #### Can I use my existing folder-structure?
