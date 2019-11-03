@@ -111,16 +111,17 @@ To move your Lychee installation, you need to perform the following steps:
 mysqldump -u user -p password --databases lychee_database > lychee_backup.sql
 ```
 Replace `user`, `password`, and `lychee_database` by the values of `DB_USERNAME`, `DB_PASSWORD`, and `DB_DATABASE` from the `.env` file in the Lychee folder.
+
 3. Restore the database on the new host, e.g., for MySQL:
 ```
 mysql -u user -p password < lychee_backup.sql
 ```
 
-#### Can I use my existing folder-structure?
-No. Lychee has its own folder-structure and database. Please upload or import all your photos to use them.
+#### Can I use my existing folder structure?
+Not at this time. Lychee currently uses its own folder structure and database. Please upload or import all your photos to use them.
 
 #### Can I upload videos?
-Yes, but you will need to change this property for a bigger value:
+Yes, but you will need to change this property to a bigger value:
 ```
 upload_max_filesize = 20M
 ```
@@ -141,10 +142,9 @@ $ffmpeg = FFMpeg\FFMpeg::create(array(
 ```
 using your correct binary locations. If unsure, you can try running `which ffmpeg` on the server.
 
-
 #### Is it possible to create multiple users?
 
-Yes. Just go in the `users` menu.
+Yes. Just go to the `Users` menu.
 
 #### Does Lychee use ImageMagick?
 Yes. Lychee uses ImageMagick when available.
