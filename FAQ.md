@@ -6,7 +6,7 @@
 * [Which browsers are supported?](#which-browsers-are-supported)
 * [Which file formats are supported?](#which-file-formats-are-supported)
 * [What is new?](#what-is-new)
-* [Where can I easily contact the LycheeOrg organization ?](#where-can-i-easily-contact-the-lycheeorg-organization-)
+* [How can I easily contact the LycheeOrg organization ?](#how-can-i-easily-contact-the-lycheeorg-organization-)
 * [How can I set thumbnails for my albums?](#how-can-i-set-thumbnails-for-my-albums)
 * [How can I backup my installation?](#how-can-i-backup-my-installation)
 * [How can I move my installation?](#how-can-i-move-my-installation)
