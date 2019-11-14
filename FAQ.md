@@ -176,7 +176,7 @@ Yes. Lychee uses ImageMagick when available.
 
 Add the following custom CSS to your `user.css` or via the settings menu:
 ```css
-#image {
+#imageview #image {
   transition: none !important;
   animation-name: none !important;
   animation-duration: 0 !important;
