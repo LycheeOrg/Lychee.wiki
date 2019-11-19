@@ -45,11 +45,11 @@ composer install --no-dev
 
 ### 3. Set storage permissions for uploads
 ```
-sudo chmod -R 775 storage/* app/* public/uploads
+sudo chmod -R 775 storage/* app/* public/uploads public/sym public/dist
 ```
 Alternatively, set ownership to your web user with
 ```
-sudo chown -R www-data:www-data storage/* app/* public/uploads
+sudo chown -R www-data:www-data storage/* app/* public/uploads public/sym public/dist
 ```
 ### 4. Set up the `.env` file
 ```
