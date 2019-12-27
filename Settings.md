@@ -175,6 +175,12 @@ Determines whether users can download photos that are not owned by them.  Note t
 
 See also [full_photo](#full_photo).
 
+#### `share_button_visible`
+
+(boolean; default value `0`)
+
+Determines whether display social media sharing links. Note that this setting is _not_ applicable to the most common case of photos in a public album – in that case, the owner specifies sharing links visibility per-album basis via the album visibility dialog while making the album public.  The setting is applicable in the remaining cases though, such as public photos in private albums and private albums shared with individual users.
+
 #### `raw_formats`
 
 (string; default value `.tex`)
