@@ -33,7 +33,7 @@
 If Lychee is not working properly, try to open `https://lychee.example.com/Diagnostics`. This script will display all errors it can find.
 
 #### What do I need to run Lychee on my server?
-To run Lychee, everything you need is a web server with PHP 7.2 or later and an SQL database.
+To run Lychee, everything you need is a web server with PHP 7.3 or later and an SQL database.
 
 Lychee uses a `.htaccess` file to configure the server and allow for some advanced options, like uploading from other sources via the API. If you're running an Apache server, you need to enable `.htaccess` write permissions.
 
@@ -46,7 +46,7 @@ You can configure Apache globally in `/etc/apache2/apache2.conf` or per-director
 ```
 
 #### I can't upload photos
-If you experience problems uploading large photos, you might want to change the PHP parameters in `.htaccess` (if you are using the PHP Apache module) or in `.user.ini` (if you are using PHP >= 7.2 with CGI or FastCGI).
+If you experience problems uploading large photos, you might want to change the PHP parameters in `.htaccess` (if you are using the PHP Apache module) or in `.user.ini` (if you are using PHP >= 7.3 with CGI or FastCGI).
 
 > If you modify the `.user.ini` file, you may want to run `git update-index --assume-unchanged .user.ini` afterwards.
 
@@ -155,7 +155,7 @@ Yes. Lychee uses ImageMagick when available.
 
 #### How to reset username and password?
 
-**TODO**
+via ssh, use the command `php artisan lychee:reset_admin`
 
 #### How to hide smart albums?
 
