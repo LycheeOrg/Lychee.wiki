@@ -1,6 +1,6 @@
 Installing **Lychee 4** is simple to do. Follow the steps below to create your site or migrate from an existing **Lychee 3** installation.
 
-*A quick CLI Copy-Paste guide for Debian is available here: [Install Steps on Debian (Testing)](https://github.com/LycheeOrg/Lychee-Laravel/wiki/Install-Steps-on-Debian-Testing)*
+*A quick CLI Copy-Paste guide for Debian is available here: [Install Steps on Debian Testing](https://github.com/LycheeOrg/Lychee-Laravel/wiki/Install-Steps-on-Debian-Testing)*
 
 <!--ts-->
  * [0. Install dependencies](#0-install-dependencies)
