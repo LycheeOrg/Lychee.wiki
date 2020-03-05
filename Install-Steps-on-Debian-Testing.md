@@ -39,9 +39,9 @@ mysql
 
 Create the database and users:
 ```sql
-create database lychee;
+create database homestead;
 CREATE USER homestead@localhost IDENTIFIED BY 'secret';
-GRANT ALL ON lychee.* TO lychee@localhost WITH GRANT OPTION;
+GRANT ALL ON homestead.* TO homestead@localhost WITH GRANT OPTION;
 FLUSH PRIVILEGES;
 exit;
 ```
