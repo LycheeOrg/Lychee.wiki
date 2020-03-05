@@ -40,7 +40,7 @@ mysql
 Create the database and users:
 ```sql
 create database lychee;
-CREATE USER lychee@localhost IDENTIFIED BY 'password';
+CREATE USER homestead@localhost IDENTIFIED BY 'secret';
 GRANT ALL ON lychee.* TO lychee@localhost WITH GRANT OPTION;
 FLUSH PRIVILEGES;
 exit;
@@ -70,7 +70,7 @@ composer install --no-dev
 # migrate the database
 ./artisan migrate
 
-sudo chown -R www-data:www-data storage/* app/* dist/* public/uploads public/sym
+sudo chown -R www-data:www-data storage/* app/* public/dist/* public/uploads public/sym
 ```
 
 ## 4. Getting Apache to run
