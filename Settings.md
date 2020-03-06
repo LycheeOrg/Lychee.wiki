@@ -432,8 +432,15 @@ Determines whether the _Starred_ smart album is displayed in the public mode.
 
 Specify whether symbolic linking should be enabled for regular users (including the public mode) and the administrator, respectively.
 
-FIXME link to usage
+The idea is to create symbolic links that will be removed after a set period of time. This avoid a too important slowdown of the server (by e.g. checking if the user visiting has access right etc).
 
+    This functionality is disabled by default.
+    This functionality is also disabled for admins.
+
+The goal of this approach is to avoid someone finding
+upload/small/1234567890abcdef.jpg or upload/thumb/1234567890abcdef.jpeg and deduce the url of the full sized picture: upload/big/1234567890abcdef.jpg
+
+In such way we protect the access to full sized pictures.
 #### `SL_life_time_days`
 
 (integer; default value `1`)
