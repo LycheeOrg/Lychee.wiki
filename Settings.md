@@ -431,7 +431,6 @@ Determines whether the _Starred_ smart album is displayed in the public mode.
 (boolean; default values `0`)
 
 This functionality is disabled by default.
-This functionality is also disabled for admins.
 
 Specify whether symbolic linking should be enabled for regular users (including the public mode) and the administrator, respectively.
 
