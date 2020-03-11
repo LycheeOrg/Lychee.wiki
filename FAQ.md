@@ -20,7 +20,6 @@
 * [How to hide smart albums?](#how-to-hide-smart-albums)
 * [How to disable the 'zoom' animation while browsing pictures?](#how-to-disable-the-zoom-animation-while-browsing-pictures)
 * [Composer can't create a cache directory](#composer-cant-create-a-cache-directory)
-* [I'm importing a lot of photos using "Import from Server" and Lychee times out before it's done](#im-importing-a-lot-of-photos-using-import-from-server-and-lychee-times-out-before-its-done)
 * [Do we really need writable app/?](#do-we-really-need-writable-app)
 * [How is the upload folder protected?](#how-is-the-upload-folder-protected)
 
@@ -193,12 +192,6 @@ Cannot create cache directory /home/$USER/.composer/cache/files/, or directory i
 ```
 COMPOSER_CACHE_DIR='/dev/null' composer update --working-dir='/var/www/Lychee'
 ```
-
-#### I'm importing a lot of photos using "Import from Server" and Lychee times out before it's done
-
-**TODO**
-
-> Since 3.2.11 there's an advanced setting `php_script_limit`.  If set to `1` it will remove PHP's execution time limit from the "Import from Server" function. This should be used with caution and reset to `0` once your  import is complete.
 
 #### Do we really need writable `app/`?
 
