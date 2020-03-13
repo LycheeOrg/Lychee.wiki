@@ -70,7 +70,7 @@ composer install --no-dev
 # migrate the database
 ./artisan migrate
 
-sudo chown -R www-data:www-data storage/* app/* public/dist/* public/uploads public/sym
+sudo chown -R www-data:www-data .
 ```
 
 ## 4. Getting Apache to run
