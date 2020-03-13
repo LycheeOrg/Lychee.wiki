@@ -7,6 +7,7 @@ Installing **Lychee 4** is simple to do. Follow the steps below to create your s
  * [1. Clone the site to your server:](#1-clone-the-site-to-your-server)
  * [2. Go into the Lychee directory and run install the dependencies:](#2-go-into-the-lychee-directory-and-run-install-the-dependencies)
  * [3. Set storage permissions for uploads](#3-set-storage-permissions-for-uploads)
+ * [3.5. Copy your pictures (migration v3 &rArr; v4)](#35-copy-your-pictures-migration-v3--v4)
  * [4. Set up the .env file](#4-set-up-the-env-file)
  * [5. Migrate the database](#5-migrate-the-database)
     * [6. Generate an application key](#6-generate-an-application-key)
@@ -26,7 +27,7 @@ Installing **Lychee 4** is simple to do. Follow the steps below to create your s
 Lychee requires:
 * A web server (Apache, nginx, etc)
 * A MySQL or MariaDB database (with a database and user already set up)
-* PHP 7.2 or later with the following extensions: `session`, `exif`, `mbstring`, `gd`, `mysqli`, `json`, `xml`, `zip`, `pdo` and optionally, `imagick`. `composer` is also used to handle less common dependencies, like `php-ffmpeg` below.
+* PHP 7.3 or later with the following extensions: `session`, `exif`, `mbstring`, `gd`, `mysqli`, `json`, `xml`, `zip`, `pdo` and optionally, `imagick`. `composer` is also used to handle less common dependencies, like `php-ffmpeg` below.
 * ffmpeg and php-ffmpeg to generate video thumbnails
 
 On Debian (Buster or later) the PHP packages required are `libapache2-mod-php` or `php-fpm` depending on your webserver and `php-mbstring php-gd php-mysql php-json php-xml php-zip php-imagick composer`.
@@ -45,12 +46,19 @@ composer install --no-dev
 
 ### 3. Set storage permissions for uploads
 ```
-sudo chmod -R 775 storage/* app/* public/uploads public/sym public/dist
+sudo chmod -R 775 storage/* app/* public/dist public/sym public/uploads bootstrap/
+sudo chmod 775 .
 ```
 Alternatively, set ownership to your web user with
 ```
-sudo chown -R www-data:www-data storage/* app/* public/uploads public/sym public/dist
+sudo chown -R www-data:www-data .
 ```
+
+### 3.5. Copy your pictures (migration v3 &rArr; v4)
+
+If you have been using Lychee v3, copy the pictures from the `uploads/{big|medium...|thumb}` folders into `public/uploads/{big|medium...|thumb}`.
+This will allow the migration to easily proceed.
+
 ### 4. Set up the `.env` file
 ```
 cp .env.example .env
@@ -107,9 +115,9 @@ You might also take a look at the [FAQ](https://github.com/LycheeOrg/Lychee/wiki
 
 If you're on shared hosting with cPanel, you may run into problems with the wrong PHP version being used which will cause the Composer dependencies to fail. Each hosting provider is different, so the steps below may vary.
 
-If you're running PHP < 7.2, log into your cPanel and look for the **Software** section. Look for **MultiPHP Manager**. This is a utility that allows you to specify which PHP version to run for the domain or specific subdomains.
+If you're running PHP < 7.3, log into your cPanel and look for the **Software** section. Look for **MultiPHP Manager**. This is a utility that allows you to specify which PHP version to run for the domain or specific subdomains.
 
-Set the PHP version to 7.2 for your Lychee install.
+Set the PHP version to 7.3 for your Lychee install.
 
 Try running `composer install --no-dev` again. If you still see an error, you can add the `--ignore-platform-reqs` flag to force the install.
 
