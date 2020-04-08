@@ -1,6 +1,8 @@
 ## v4.0.0
 
-**This version is still not officially released but you can find a beta release**
+**This version will very soon be released**
+
+#### New
 
 - `new` : uses the new Laravel backend
   > Better security for access control & more flexibility.
@@ -11,17 +13,18 @@
 - `new` : introduce multi user system (in addition to admin)
   > The admin can arbitrarily change passwords, lock an account (user cannot change his password), give rights to the user to upload pictures and create albums.
 - `new` : sharing between users
-  > Users can share albums with each other. *Interface still needs improvements*.
+  > Users can share albums with each other. *Interface still needs improvements*. Note that you are only give READ access, not write access.
 - `new` : Frame module
   > By enabling the Frame module in the advanced settings, a user can display his *starred* pictures as a slideshow.
 - `new` : Landing page module
   > Allows the user to have a landing page instead of directly arriving at the gallery if enabled.
 - `new` : Image symbolic module
-  > To prevent full pictures from being directly available, a module is available to make the image link hard to guess.
+  > To prevent full pictures from being directly available, a module is available to make the image link hard to guess. *This will induce a slow down when the image is generated*
 - `new` : use XCRF cookies
   > All requests to the server require an encrypted cookie in order to prevent cross-site request forgeries.
 - `new` : *"one click update"*
   > Admins can update their installation in one click in the Diagnostic interface if their installation has been done with `git`.
+  > This also support composer updates but this is more risqu&eacute;.
 - `new` : Full HiDPI support
   > Optional HiDPI support for preview images can be enabled in the advanced settings.
 - `new` : Improved sharing and downloading
@@ -32,6 +35,36 @@
   > While this is not visible to the users, we now test our builds before placing them in the **master** branch. This increases the stability of our builds. Our test suite currently covers 50% of our code.
 - `new` : Image wraparound configurable
   > Wraparound from the last to first image when selecting _Next_ in photo view can now be disabled in the advanced settings.
+- `new` : Support for `cn`, `cz`, `nl`, `en` (default), `fr`, `de`, `el`, `it`, `ru`, `sk`, `es`, `sv`
+- `new` : Support for GPS coordinates
+  > Decode the GPS data from the picture
+- `new` : Display on map with OpenStreetMap
+  > optionally display where on the map the picture has been taken  
+  > optionally add a global map to see where all your pictures have been taken.
+- `new` : Live photos
+  > Add support to live photos, also extract the video from the photo.
+- `new` : Support 32 bits version
+  > Add support to 32 bits version of PHP (even though we don't like it).
+- `new` : Provide command line access from server side
+  > This should replace the use of `lycheeupload`, `lycheesync`, `lychee-create-medium`
+  > available commands are:
+  >  ```
+  >  lychee:exif_lens            Get EXIF data from pictures if missing                                          
+  >  lychee:reset_admin          Reset Login and Password of the admin user.                                     
+  >  lychee:logs                 Print the logs table.                                                           
+  >  lychee:diagnostics          Show the diagnostics informations.                                              
+  >  lychee:decode_GPS_locations Decodes the GPS location data and adds street, city, country, etc. to the tags  
+  >  lychee:generate_thumbs      Generate intermediate thumbs if missing                                         
+  >  lychee:video_data           Generate video thumbnails and metadata if missing                               
+  >  lychee:sync                 Sync a directory to lychee                                                      
+  >  lychee:npm                  Launch npm on the public/src folder                                             
+  >  lychee:takedate             Make sure takedate is correct.                                                  
+  >  ```
+  > use `php artisan lychee:<command> -h` for more informations about the command.
+  > For example: `php artisan lychee:logs` will display the last 100 logs (requires the database).
+
+#### Fixes
+
 - `fixes` : Improved _Import from Server_
   > User can now select whether to delete originals right in the dialog box; status updates are provided throughout the input process; improvements were made to prevent PHP and HTTP timeouts.
 - `fixes` : Improved support for video files
