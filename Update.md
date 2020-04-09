@@ -34,6 +34,8 @@ php artisan migrate
 This requires:
 -  `git` to be installed
 - write access for your web user (`www-data` for apache2) to all the folders, files **and `.git/`**.
+- `exec` to be available as a php function.
+- `allow_online_git_pull` has to be set to `1`
 
 #### 1. Go to your Diagnostic page and check for updates
 
