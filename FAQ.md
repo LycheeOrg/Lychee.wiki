@@ -8,7 +8,7 @@
 * [What is new?](#what-is-new)
 * [How can I easily contact the LycheeOrg organization ?](#how-can-i-easily-contact-the-lycheeorg-organization-)
 * [How can I set thumbnails for my albums?](#how-can-i-set-thumbnails-for-my-albums)
-* [How can I backup my installation?](#how-can-i-backup-my-installation)
+* [How can I backup my installation?](#how-can-i-back-up-my-installation)
 * [How can I move my installation?](#how-can-i-move-my-installation)
 * [Can I use my existing folder-structure?](#can-i-use-my-existing-folder-structure)
 * [Can I upload videos?](#can-i-upload-videos)
@@ -96,7 +96,7 @@ public/uploads/
 ```
 2. Dump the Lychee database to a file. E.g., if you are using MySQL, run:
 ```
-mysqldump -u user -p password --databases lychee_database > lychee_backup.sql
+mysqldump -u user -ppassword --databases lychee_database > lychee_backup.sql
 ```
 Replace `user`, `password`, and `lychee_database` by the values of `DB_USERNAME`, `DB_PASSWORD`, and `DB_DATABASE` from the `.env` file in the Lychee folder.
 
@@ -107,7 +107,7 @@ To move your Lychee installation, you need to perform the following steps:
 1. Copy the whole Lychee folder (e.g., `/var/www/html/Lychee`) to the new host.
 2. Dump the Lychee database to a file. E.g., if you are using MySQL, run:
 ```
-mysqldump -u user -p password --databases lychee_database > lychee_backup.sql
+mysqldump -u user -ppassword --databases lychee_database > lychee_backup.sql
 ```
 Replace `user`, `password`, and `lychee_database` by the values of `DB_USERNAME`, `DB_PASSWORD`, and `DB_DATABASE` from the `.env` file in the Lychee folder.
 
