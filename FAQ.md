@@ -113,7 +113,7 @@ Replace `user`, `password`, and `lychee_database` by the values of `DB_USERNAME`
 
 3. Restore the database on the new host, e.g., for MySQL:
 ```
-mysql -u user -p password < lychee_backup.sql
+mysql -u user -ppassword < lychee_backup.sql
 ```
 
 #### Can I use my existing folder structure?
