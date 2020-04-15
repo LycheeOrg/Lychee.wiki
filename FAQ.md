@@ -87,6 +87,48 @@ Take a look at the [Changelog](Changelog) to see what's new.
 If you are at the wrong address you will be told to go to the `public` folder.
 Once open, you will be redirected to the install procedure. Completed you will be able to create an admin account and enjoy Lychee.
 
+#### How do I upgrade from Lychee v3 to Lychee v4?
+
+The process without docker supports the migration pretty well:
+
+Assuming the following tree:
+```
+/var/
+  |- www/
+         |- html/
+              |- Lychee/
+              |- <you are here in html>
+```
+
+You can do:
+```sh
+git clone https://github.com/LycheeOrg/Lychee-Laravel
+cd Lychee-Laravel
+# apply composer to install dependencies
+composer install --no-dev
+# move the pictures
+mv ../Lychee/uploads/big/* public/uploads/big/
+mv ../Lychee/uploads/medium/* public/uploads/medium/
+mv ../Lychee/uploads/small/* public/uploads/small/
+mv ../Lychee/uploads/thumb/* public/uploads/thumb/
+```
+From here there are two ways:
+1- open `public/` with your browser and follow the steps.
+2- apply the following steps in command line:
+```
+# copy .env
+cp .env.example .env
+# edit dot env
+vim .env
+# don't forget [:] [q] to quit ;)
+php artisan migrate
+# generate a secure key to encrypt the cookies
+php artisan key:generate
+```
+
+And finally, make apache point to the `public/` directory and enjoy.
+
+
 #### How can I easily contact the LycheeOrg organization ?
 There is a gitter associated with the project, feel free to join us there: https://gitter.im/LycheeOrg/Lobby
 
