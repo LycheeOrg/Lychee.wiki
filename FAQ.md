@@ -175,6 +175,32 @@ Yes, but you will need to change this property to a bigger value:
 upload_max_filesize = 20M
 ```
 
+#### Can I host Lychee-Laravel with a subpath with Nginx? Like `https://example.dev/lychee/`
+
+Yes, here is a configuration to help you:
+
+```nginx
+location ^~ /lychee {
+    alias /var/www/lychee/public;
+    index index.php;
+    try_files $uri $uri/ @lychee;
+    location ~ \.php$ {
+        if (!-e $request_filename) {
+            rewrite ^/lychee/?(.*)$ /lychee/index.php?/$1 last;
+            break;
+        }
+        fastcgi_pass unix:/var/run/php/php7.3-fpm.sock;
+        fastcgi_index index.php;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $request_filename;
+    }
+}
+location @lychee {
+    rewrite /lychee/(.*)$ /lychee/index.php?/$1 last;
+}
+
+```
+
 #### Why don't my videos have thumbnails?
 You will need ffmpeg installed on your server, and to have installed php-ffmpeg using composer as detailed in the [Installation Guide](https://github.com/LycheeOrg/Lychee-laravel/wiki/Installation).
 
