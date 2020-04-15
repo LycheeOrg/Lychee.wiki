@@ -226,3 +226,42 @@ Long answer: [#295](../pull/295) added some protection through symlinking, so th
 Right now, the protection is basically through the use of difficult to guess names (it's an MD5 checksum of the system time at the time of upload). [#295](../pull/295) not only made those names temporary (this needs to be enabled in the Settings, BTW) but it also provided optional support for hiding the full-size version (this is only effective with symlinking as without it the URL can be derived from that of intermediate-size images).
 
 @ildyria recenlty posted the following link on how a more effective protection could be implemented: https://bedigit.com/blog/laravel-5-how-to-access-image-uploaded-in-storage-within-view/. He didn't go down that route himself due to performance concerns but I agree that if somebody contributed a clean implementation as an option, we'd probably accept it.
+
+#### My login is timing out after two hours, how can this be changed?
+
+You can edit your `.env` and modify the `SESSION_LIFETIME=120` part (in minutes).
+
+#### How can I clear the Logs? 
+
+To remove the `Notice` and `Warnings`, simply click on the button at the top of the Log page.
+However if the page is too heavy to load, you can either manually empty the `Logs` table or use artisan:
+
+```
+cd Lychee
+php artisan lychee:logs clean
+```
+
+#### Why can't I see the *check for update* button in the GUI?
+
+- Make sure you are using a `git` installation and not a downloaded release
+- Make sure you are on the `master` branch
+- Make sure your web user has read and write access to `.git`
+- Check that `exec` is available.
+- Check that 'allow_online_git_pull' setting is set to '1'
+
+
+#### Is it possible to do the update directly from the GUI? How?
+
+You go to `Diagnostics` -> `Check for Updates`  
+Once done you need to update the `Diagnostic` page (click on it again in the left menu) 
+You will see a `Apply Update` button on the top. Click on it and done.
+If it breaks (error 500) you can still go back to command line and do your `git pull`, migrate etc...
+
+There are some securities that you need to disable via the advanced settings menu:
+
+- you need to allow update if your .env specify `production`:  
+  `force_migration_in_production` = `1`
+- you need to allow composer :  
+  `apply_composer_update` = `1` (optional)
+
+The second one is really optional if updates don't need the composer (like 90% of the time) then it can just stay at `0`.
