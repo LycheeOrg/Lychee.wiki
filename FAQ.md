@@ -79,6 +79,14 @@ If you're uploading video files, make sure to increase your upload limits in `ph
 #### What is new?
 Take a look at the [Changelog](Changelog) to see what's new.
 
+#### How can I install Lychee without SSH access ?
+
+1. Download the latest release
+2. Extract and upload the folder via ftp
+3. access the website.
+If you are at the wrong address you will be told to go to the `public` folder.
+Once open, you will be redirected to the install procedure. Completed you will be able to create an admin account and enjoy Lychee.
+
 #### How can I easily contact the LycheeOrg organization ?
 There is a gitter associated with the project, feel free to join us there: https://gitter.im/LycheeOrg/Lobby
 
