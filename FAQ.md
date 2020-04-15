@@ -22,6 +22,9 @@
 * [Composer can't create a cache directory](#composer-cant-create-a-cache-directory)
 * [Do we really need writable app/?](#do-we-really-need-writable-app)
 * [How is the upload folder protected?](#how-is-the-upload-folder-protected)
+* [Can I migrate from a 64-bit system to a 32-bit system?](#can-i-migrate-from-a-64-bit-system-to-a-32-bit-system)
+* [How can I see the correct client IP address when running Lychee behind Cloudflare?](#how-can-i-see-the-correct-client-ip-address-when-running-lychee-behind-cloudflare)
+* [Can I set up Lychee to watch a folder for new images and automatically add them to albums?](#can-i-set-up-lychee-to-watch-a-folder-for-new-images-and-automatically-add-them-to-albums)
 
 <!-- Added by: biv, at: Sat 05 Oct 2019 12:51:05 PM CEST -->
 
@@ -341,3 +344,23 @@ There are some securities that you need to disable via the advanced settings men
   `apply_composer_update` = `1` (optional)
 
 The second one is really optional if updates don't need the composer (like 90% of the time) then it can just stay at `0`.
+
+#### Can I migrate from a 64-bit system to a 32-bit system?
+
+Yes, but it's not trivial or recommended. After copying the database, run  the SQL command `delete from migrations where migration='2019_04_07_193345_fix_32bit';` and then run `php artisan migrate`. This should run a one-off migration that was originally added to allow 32-bit systems to migrate from Lychee v3.
+
+This will only work on top-level albums. Subalbums will require [manual intervention](https://github.com/LycheeOrg/Lychee-Laravel/issues/406#issuecomment-571378073).
+
+#### How can I see the correct client IP address when running Lychee behind Cloudflare?]
+
+Please see https://github.com/monicahq/laravel-cloudflare. The Lychee file that needs changing can be found [here](https://github.com/LycheeOrg/Lychee-Laravel/blob/master/app/Http/Middleware/TrustProxies.php).
+
+#### Can I set up Lychee to watch a folder for new images and automatically add them to albums?
+
+Lychee can import photos from the command line using `php artisan lychee:sync /path/to/import`. Folders in this path will be converted to albums, and subfolders as subalbums.
+
+This command can be scheduled using `cron` or a systemd timer.
+```sh
+man crontab
+man systemd.timer
+```
