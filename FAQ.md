@@ -364,3 +364,18 @@ This command can be scheduled using `cron` or a systemd timer.
 man crontab
 man systemd.timer
 ```
+
+
+#### Special right-click menu doesn't appear for new users?
+
+For example:  
+![](https://user-images.githubusercontent.com/14360110/74829349-22b41c80-5311-11ea-96e9-adb648a2c3fe.png)
+
+No this is normal. This user does not have the ownership of that Album, so the right click is not available. You can see _sharing_ as a _read_ permission.
+
+> Also, the divider h1 shows the text "Admin" when logged in with an ordinary user. I guess this should be "Albums"?
+
+Actually no, this is because the user does not have any albums (yet). The `h1` divider is to show who is the owner of those albums. See bellow.
+![2020-02-19_3840x1080_12:29:19](https://user-images.githubusercontent.com/627094/74830496-92c3a200-5313-11ea-9065-60cb8090c7ac.png)
+And yes the right-click menu is available on the _PhD Defenses_ part but not in the _Admin_ parts.
+Also because this user has upload right, he can see the _Unsorted, Public, Starred, Recent_ smart albums. 
