@@ -2,16 +2,19 @@
 * [Lychee is not working](#lychee-is-not-working)
 * [What do I need to run Lychee on my server?](#what-do-i-need-to-run-lychee-on-my-server)
 * [I can't upload photos](#i-cant-upload-photos)
-* [upstream sent too big header](#upstream-sent-too-big-header)
+* [What does *Upstream sent too big header* error message mean?](#upstream-sent-too-big-header)
 * [Which browsers are supported?](#which-browsers-are-supported)
 * [Which file formats are supported?](#which-file-formats-are-supported)
 * [What is new?](#what-is-new)
+* [How can I install Lychee without SSH access ?](#how-can-i-install-lychee-without-ssh-access-)
+* [How do I upgrade from Lychee v3 to Lychee v4?](#how-do-i-upgrade-from-lychee-v3-to-lychee-v4)
 * [How can I easily contact the LycheeOrg organization ?](#how-can-i-easily-contact-the-lycheeorg-organization-)
 * [How can I set thumbnails for my albums?](#how-can-i-set-thumbnails-for-my-albums)
 * [How can I backup my installation?](#how-can-i-back-up-my-installation)
-* [How can I move my installation?](#how-can-i-move-my-installation)
+* [How can I migrate my installation to a new host?](#how-can-i-migrate-my-installation-to-a-new-host)
 * [Can I use my existing folder-structure?](#can-i-use-my-existing-folder-structure)
 * [Can I upload videos?](#can-i-upload-videos)
+* [Can I host Lychee-Laravel with a subpath with Nginx? Like `https://example.dev/lychee/`](can-i-host-lychee-laravel-with-a-subpath-with-nginx-like-httpsexampledevlychee)
 * [Why don't my videos have thumbnails?](#why-dont-my-videos-have-thumbnails)
 * [Is it possible to create multiple users?](#is-it-possible-to-create-multiple-users)
 * [Does Lychee use ImageMagick?](#does-lychee-use-imagemagick)
@@ -22,9 +25,15 @@
 * [Composer can't create a cache directory](#composer-cant-create-a-cache-directory)
 * [Do we really need writable app/?](#do-we-really-need-writable-app)
 * [How is the upload folder protected?](#how-is-the-upload-folder-protected)
+* [My login is timing out after two hours, how can this be changed?](my-login-is-timing-out-after-two-hours-how-can-this-be-changed)
+* [How can I clear the Logs?](how-can-i-clear-the-logs)
+* [Why can't I see the *check for update* button in the GUI?](why-cant-i-see-the-check-for-update-button-in-the-gui)
+* [Is it possible to do the update directly from the GUI? How?](is-it-possible-to-do-the-update-directly-from-the-gui-how)
 * [Can I migrate from a 64-bit system to a 32-bit system?](#can-i-migrate-from-a-64-bit-system-to-a-32-bit-system)
 * [How can I see the correct client IP address when running Lychee behind Cloudflare?](#how-can-i-see-the-correct-client-ip-address-when-running-lychee-behind-cloudflare)
 * [Can I set up Lychee to watch a folder for new images and automatically add them to albums?](#can-i-set-up-lychee-to-watch-a-folder-for-new-images-and-automatically-add-them-to-albums)
+* [Special right-click menu doesn't appear for new users?
+](#special-right-click-menu-doesnt-appear-for-new-users)
 
 <!-- Added by: biv, at: Sat 05 Oct 2019 12:51:05 PM CEST -->
 
@@ -229,7 +238,7 @@ Yes. Lychee uses ImageMagick when available.
 
 #### How to change the title of the site?
 
-**TODO**
+Go to the advanced Settings menu and change the value of `site_title`.
 
 #### How to reset username and password?
 
@@ -237,18 +246,13 @@ via ssh, use the command `php artisan lychee:reset_admin`
 
 #### How to hide smart albums?
 
-**TODO**
-
-> In [index.html](https://github.com/LycheeOrg/Lychee/blob/master/index.html#L20) add the following lines:
->
-> ```html
-> <style>
-> [data-id="0"] { display:none; }
-> [data-id="s"] { display:none; }
-> [data-id="f"] { display:none; }
-> [data-id="r"] { display:none; }
->  </style>
->  ```
+Add the following custom CSS to your `user.css` or via the settings menu:
+```css
+[data-id="0"] { display:none; }
+[data-id="s"] { display:none; }
+[data-id="f"] { display:none; }
+[data-id="r"] { display:none; }
+```
 
 #### How to disable the 'zoom' animation while browsing pictures?
 
