@@ -28,7 +28,7 @@ Lychee requires:
 * A web server (Apache, nginx, etc)
 * A MySQL or MariaDB database (with a database and user already set up)
 * PHP 7.3 or later with the following extensions: `session`, `exif`, `mbstring`, `gd`, `mysqli`, `json`, `xml`, `zip`, `pdo`, `tokenizer` and optionally, `imagick`. `composer` is also used to handle less common dependencies, like `php-ffmpeg` below.
-* ffmpeg and php-ffmpeg to generate video thumbnails
+* `ffmpeg` and `php-ffmpeg` to generate video thumbnails
 
 On Debian (Buster or later) the PHP packages required are `libapache2-mod-php` or `php-fpm` depending on your webserver and `php-mbstring php-gd php-mysql php-json php-xml php-zip php-imagick composer`.
 
