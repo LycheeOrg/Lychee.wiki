@@ -125,18 +125,19 @@ mv ../Lychee/uploads/small/* public/uploads/small/
 mv ../Lychee/uploads/thumb/* public/uploads/thumb/
 ```
 From here there are two ways:
-1- open `public/` with your browser and follow the steps.
-2- apply the following steps in command line:
-```
-# copy .env
-cp .env.example .env
-# edit dot env
-vim .env
-# don't forget [:] [q] to quit ;)
-php artisan migrate
-# generate a secure key to encrypt the cookies
-php artisan key:generate
-```
+
+1. open `public/` with your browser and follow the steps.
+2. apply the following steps in command line:
+  ```
+  # copy .env
+  cp .env.example .env
+  # edit dot env
+  vim .env
+  # don't forget [:] [q] to quit ;)
+  php artisan migrate
+  # generate a secure key to encrypt the cookies
+  php artisan key:generate
+  ```
 
 And finally, make apache point to the `public/` directory and enjoy.
 
