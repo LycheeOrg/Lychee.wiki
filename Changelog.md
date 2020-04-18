@@ -1,6 +1,6 @@
 ## v4.0.0
 
-**This version will very soon be released**
+Released 2020-04-18
 
 #### New
 
