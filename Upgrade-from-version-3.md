@@ -13,7 +13,7 @@ Assuming the following tree:
 
 You can do:
 ```sh
-git clone https://github.com/LycheeOrg/Lychee-Laravel
+git clone https://github.com/LycheeOrg/Lychee Lychee-Laravel
 cd Lychee-Laravel
 # apply composer to install dependencies
 composer install --no-dev
