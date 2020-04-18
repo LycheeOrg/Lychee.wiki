@@ -2,6 +2,8 @@
 
 Released 2020-04-18
 
+[Upgrade from version 3.x &#187;](https://github.com/LycheeOrg/Lychee/wiki/Upgrade-from-version-3)
+
 #### New
 
 - `new` : uses the new Laravel backend
