@@ -40,4 +40,4 @@ From here there are two ways:
 
 And finally, make apache point to the `public/` directory and enjoy.
 
-A more detailed procedure is described here: https://github.com/LycheeOrg/Lychee-Laravel/wiki/Install
+A more detailed procedure is described here: https://github.com/LycheeOrg/Lychee/wiki/Install
