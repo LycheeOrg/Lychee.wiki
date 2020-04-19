@@ -1,3 +1,11 @@
+## v4.0.1
+
+Released 2020-04-19
+
+- `fixes` #481 
+  > Decrease the size of the released archive by 90%.
+- `fixes` missing download button when album is downloadable, does not have pictures but subalbums
+
 ## v4.0.0
 
 Released 2020-04-18
