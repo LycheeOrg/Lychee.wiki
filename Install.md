@@ -46,6 +46,7 @@ composer install --no-dev
 
 ### 3. Set storage permissions for uploads
 ```
+sudo chgrp www-data -R storage public/dist public/sym public/uploads
 sudo chmod -R 775 storage/* app/* public/dist public/sym public/uploads bootstrap/
 sudo chmod 775 .
 ```
