@@ -51,13 +51,13 @@ exit;
 Clone the repo
 ```sh
 cd /var/www/html
-git clone --recurse-submodules https://github.com/LycheeOrg/Lychee-Laravel.git
+git clone https://github.com/LycheeOrg/Lychee.git
 ```
-or download the release zipfile from the [Releases](https://github.com/LycheeOrg/Lychee-Laravel/releases) page.
+or download the release zipfile from the [Releases](https://github.com/LycheeOrg/Lychee/releases) page.
 
 Set things up:
 ```sh
-cd Lychee-Laravel
+cd Lychee
 cp .env.example .env
 # edit .env to match the parameters
 
@@ -82,7 +82,7 @@ a2enmod rewrite
 
 add to `/etc/apache2/apache2.conf`
 ```
-<Directory /var/www/html/Lychee-Laravel>
+<Directory /var/www/html/Lychee>
 	Options Indexes FollowSymLinks
 	AllowOverride All
 	Require all granted
@@ -94,7 +94,7 @@ create `example.com.conf` in `/etc/apache2/site-available/`
 <VirtualHost *:80>
 	ServerName example.com
 
-	DocumentRoot /var/www/html/Lychee-Laravel/public
+	DocumentRoot /var/www/html/Lychee/public
 
 	ErrorLog ${APACHE_LOG_DIR}/error.log
 	CustomLog ${APACHE_LOG_DIR}/access.log combined
@@ -113,4 +113,4 @@ systemctl restart apache2
 
 ## 5. Enjoy Lychee v4
 
-Use your favorite browser and access your Lychee server (e.g. via `http://localhost/Lychee-Laravel/public` or `example.com`).
+Use your favorite browser and access your Lychee server (e.g. via `http://localhost/Lychee/public` or `example.com`).
