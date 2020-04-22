@@ -34,13 +34,13 @@ On Debian (Buster or later) the PHP packages required are `libapache2-mod-php` o
 
 ### 1. Clone the site to your server:
 ```
-git clone --recurse-submodules https://www.github.com/LycheeOrg/Lychee-Laravel /var/www/Lychee
+git clone https://www.github.com/LycheeOrg/Lychee /var/www/Lychee
 ```
-or download the release zipfile from the [Releases](https://github.com/LycheeOrg/Lychee-Laravel/releases) page.
+or download the release zipfile from the [Releases](https://github.com/LycheeOrg/Lychee/releases) page.
 
 ### 2. Go into the Lychee directory and run install the dependencies:
 ```
-cd Lychee-Laravel
+cd Lychee
 composer install --no-dev
 ```
 
@@ -124,7 +124,7 @@ Try running `composer install --no-dev` again. If you still see an error, you ca
 
 #### 7.4 Edit nginx config (_only on nginx server_)
 
-If you are running this project on nginx, make sure to add these rules to your vhosts nginx config inside the server section (see [#52](https://github.com/LycheeOrg/Lychee-Laravel/issues/52)):
+If you are running this project on nginx, make sure to add these rules to your vhosts nginx config inside the server section (see [#52](https://github.com/LycheeOrg/Lychee/issues/52)):
 
 ``````
 # serve static files directly
