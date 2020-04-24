@@ -41,3 +41,5 @@ From here there are two ways:
 And finally, make apache point to the `public/` directory and enjoy.
 
 A more detailed procedure is described here: https://github.com/LycheeOrg/Lychee/wiki/Install
+
+If you have an error 400, please read [this](https://github.com/LycheeOrg/Lychee/wiki/I-have-an-Error-404-when-I-open--gallery,-what-can-I-do%3F).
