@@ -1,3 +1,29 @@
+## v4.0.3
+
+Released 2020-04-29
+
+- `fixes` #498
+  > remove Lychee-front version number alltogether
+  > add Diagnostic information:
+    - Composer install type
+    - release type (git vs release)
+    - add button to allow migration for users using the release channel instead of master.
+- `fixes` #508
+  > Diagnostic was checking the existence of mysqli only if postgresql is not used. With the added support of SQLite we now thoroughly check each possibilities.
+- `fixes` #510
+  > add SQLite3 to the travis build check.
+
+## v4.0.2
+
+Released 2020-04-22
+
+- `fixes` #488
+  > Error in the migration which made the script some files were existing.
+- `fixes` #485
+  > Align lychee-front version number, remove error when not provided.
+- `fixes` #487
+  > add missing files (css) to the installer.
+
 ## v4.0.1
 
 Released 2020-04-19
