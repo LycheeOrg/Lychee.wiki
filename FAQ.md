@@ -365,7 +365,7 @@ Please see https://github.com/monicahq/laravel-cloudflare. The Lychee file that 
 
 #### Can I set up Lychee to watch a folder for new images and automatically add them to albums?
 
-Lychee can import photos from the command line using `php artisan lychee:sync /path/to/import`. Folders in this path will be converted to albums, and subfolders as subalbums using `php artisan lychee:sync /path/to/import --album_id="album ID`.
+Lychee can import photos from the command line using `php artisan lychee:sync /path/to/import`. Folders in this path will be converted to albums, and subfolders as subalbums using `php artisan lychee:sync /path/to/import --album_id="album ID"`.
 
 
 
