@@ -135,7 +135,7 @@ location ~* \.(jpg|jpeg|gif|css|png|js|ico|html)$ {
 }
 
 # sets the limit on uploaded file sized
-client_max_body_size = 50M;
+client_max_body_size 50M;
 
 # removes trailing slashes (prevents SEO duplicate content issues)
 if (!-d $request_filename)
