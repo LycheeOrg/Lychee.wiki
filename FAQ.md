@@ -10,6 +10,7 @@
 * [How do I upgrade from Lychee v3 to Lychee v4?](#how-do-i-upgrade-from-lychee-v3-to-lychee-v4)
 * [How can I easily contact the LycheeOrg organization ?](#how-can-i-easily-contact-the-lycheeorg-organization-)
 * [How can I set thumbnails for my albums?](#how-can-i-set-thumbnails-for-my-albums)
+* [Is it possible to create folders inside another folder? If so, how to do that?](#is-it-possible-to-create-folders-inside-another-folder-if-so-how-to-do-that)
 * [How can I backup my installation?](#how-can-i-back-up-my-installation)
 * [How can I migrate my installation to a new host?](#how-can-i-migrate-my-installation-to-a-new-host)
 * [Can I use my existing folder-structure?](#can-i-use-my-existing-folder-structure)
@@ -148,6 +149,13 @@ There is a gitter associated with the project, feel free to join us there: https
 
 #### How can I set thumbnails for my albums?
 Thumbnails are selected automatically from the photos inside the album (and any subalbums) based on the photo sorting order specified in the [Settings](Settings#sorting). _Precedence is given to starred photos_. In practical terms, if only one photo inside an album is starred, that photo is guaranteed to be the top thumbnail.
+
+#### Is it possible to create folders inside another folder? If so, how to do that?
+
+Either press `n` (as **N**ew) or use the add menu.
+
+![Screenshot (33)](https://user-images.githubusercontent.com/627094/80621138-2c5fac00-8a47-11ea-849e-050f740d3b7d.png)
+
 
 #### How can I back up my installation?
 To back up your Lychee installation you need to perform the following steps:
