@@ -1,3 +1,20 @@
+## v4.0.4
+
+Released 2020-05-11
+
+- `new` : More idiot proof safeties (and avoid some 404 errors complaints).
+  > - We add a check in the public directory that composer has indeed been run.
+  > - We add a check that if apache is being used, the rewrite module is enabled (avoid silly 404 error when redirected to `/install`).
+- `fixes` #539 : Invalid exif geolocation causes db error
+  >  We now check that the latitude is between -90 and 90 degrees, we also check that the longitude is between -180 and 180 degrees. Any other values are discarded.
+- `fixes` #533 : Add LYCHEE_UPLOADS_URL to secure-headers.php
+  > This allows the use allow images to be loaded from another server (CDN).
+- `fixes` #529 : Footer linkable.
+  > With the update to Laravel v7, the footer was not html html tags anymore. We fix this. This allows the use of links in the footer, for e.g. legal stuff in Germany.
+- `fixes` #525 : The config from the v3 was not migrated
+  > We now also migrates most of the configuration from the v3 if the `lychee_settings` table if found.
+
+
 ## v4.0.3
 
 Released 2020-04-29
