@@ -5,6 +5,8 @@ Released 2020-05-11
 - `new` : More idiot proof safeties (and avoid some 404 errors complaints).
   > - We add a check in the public directory that composer has indeed been run.
   > - We add a check that if apache is being used, the rewrite module is enabled (avoid silly 404 error when redirected to `/install`).
+- `new` : Better support for SQLite
+  > We create a file in `database/database.sqlite` to avoid issues in the case where some user decides to use this type of database without giving a path. 
 - `fixes` #539 : Invalid exif geolocation causes db error
   >  We now check that the latitude is between -90 and 90 degrees, we also check that the longitude is between -180 and 180 degrees. Any other values are discarded.
 - `fixes` #533 : Add LYCHEE_UPLOADS_URL to secure-headers.php
