@@ -35,7 +35,8 @@
 * [Can I set up Lychee to watch a folder for new images and automatically add them to albums?](#can-i-set-up-lychee-to-watch-a-folder-for-new-images-and-automatically-add-them-to-albums)
 * [Special right-click menu doesn't appear for new users?
 ](#special-right-click-menu-doesnt-appear-for-new-users)
-* [I can't access the users under settings server error or api not found Lightspeed](#server-error-or-api-missing-lightspeed)
+* [I can't access the users under settings server error or api not found Lightspeed](#i-cant-access-the-users-under-settings-server-error-or-api-not-found-lightspeed)
+* [How can I stop `artisan migrate` and `composer` from running after every `git pull`?](#how-can-i-stop-artisan-migrate-and-composer-from-running-after-every-git-pull)
 
 <!-- Added by: biv, at: Sat 05 Oct 2019 12:51:05 PM CEST -->
 
@@ -399,5 +400,10 @@ Actually no, this is because the user does not have any albums (yet). The `h1` d
 And yes the right-click menu is available on the _PhD Defenses_ part but not in the _Admin_ parts.
 Also because this user has upload right, he can see the _Unsorted, Public, Starred, Recent_ smart albums. 
 
-#### Server error or api missing lightspeed
+#### I can't access the users under settings server error or api not found Lightspeed
 If you receive a server error or api not found error under lightspeed web server try going to cPanel > Mod Security and turning the feature off.
+
+#### How can I stop `artisan migrate` and `composer` from running after every `git pull`?
+We've set composer to install git `pre-commit` and `post-merge` hooks by default.
+- The pre-commit is to help developers by checking and fixing and code style problems before they hit our testing. If you aren't committing and changes, this will not be run.
+- The post-merge ensures that your dependencies and database version are kept current. This can be disabled by creating a file `.NO_AUTO_COMPOSER_MIGRATE` in your Lychee root and deleting (if necessary) `.git/hooks/post-merge`. If you disable this script, you will need to run `composer` and `artisan migrate` manually. Alternatively, the Update UI can be set to handle this if you run your updates there.
