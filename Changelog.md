@@ -1,3 +1,17 @@
+## v4.0.5
+
+Released 2020-05-15
+
+- `new` : Add RSS module.
+  > we provide a RSS feed, available at the `/rss` address.
+  > it will contains the last `rss_max_items` (default: 100) over the last `rss_recent_days` (default: 7) days.
+- `fixes` #557 : report files not imported by sync
+  > When using the command `lychee:sync` if a file is not imported for some reason, the Log will contains more detailed information instead of just an error message.
+- `fixes` #550 : Version 4.0.4 database is not updated
+  > Simply forgot to add the bump version.
+- `fixes` #460 : Wrong rotation of photos when imported from server via symlink.
+  > thumbnails are now also rotated in the proper direction.
+
 ## v4.0.4
 
 Released 2020-05-11
