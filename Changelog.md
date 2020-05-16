@@ -1,3 +1,8 @@
+## master
+
+- `fixes` #565 : No Dropbox Import with Lychee 4.0.0
+  > The CSP was a bit too tight, preventing the execution of the script from dropbox.
+
 ## v4.0.5
 
 Released 2020-05-15
