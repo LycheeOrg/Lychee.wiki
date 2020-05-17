@@ -1,1 +1,0 @@
-Migrated here: https://lycheeorg.github.io/docs/keyboard.html
