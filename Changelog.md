@@ -1,1 +1,0 @@
-see here: https://lycheeorg.github.io/docs/releases.html
